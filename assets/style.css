@@ -1,0 +1,60 @@
+.dot-grid {
+    background-image: radial-gradient(rgba(139, 148, 158, 0.05) 2px, transparent 2px);
+    background-size: 24px 24px;
+}
+.glass-card, .glass-panel {
+    background: rgba(30, 40, 55, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(100, 220, 130, 0.12);
+    border-top: 1px solid rgba(100, 220, 130, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+.glass-card:hover, .glass-panel:hover, .btn-glow:hover, .glow-hover:hover {
+    box-shadow: 0 0 20px rgba(67, 176, 42, 0.3);
+    border-color: #8CC84B;
+}
+.status-dot { box-shadow: 0 0 8px #43B02A; animation: statusPulse 2s infinite; }
+@keyframes statusPulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+.fade-up-element {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.fade-up-element.is-visible { opacity: 1; transform: translateY(0); }
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* Light Mode Overrides */
+html.light .bg-\[\#0D1117\] { background-color: #f8fafc !important; }
+html.light .text-on-background { color: #0f172a !important; }
+html.light .text-on-surface { color: #1e293b !important; }
+html.light .text-on-surface-variant { color: #475569 !important; }
+html.light .glass-card, html.light .glass-panel {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border-color: rgba(140, 200, 75, 0.4) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05) !important;
+}
+html.light .bg-slate-900\/50, html.light .bg-slate-900\/95 { background-color: rgba(255,255,255,0.85) !important; }
+html.light .text-slate-400 { color: #64748b !important; }
+html.light .text-slate-500 { color: #475569 !important; }
+html.light .hover\:text-slate-100:hover { color: #0f172a !important; }
+html.light .bg-\[\#161B22\] { background-color: #ffffff !important; }
+html.light .border-outline\/30, html.light .border-outline\/20, html.light .border-outline-variant\/30 { border-color: rgba(0,0,0,0.1) !important; }
+html.light .bg-surface-container-high { background-color: #e2e8f0 !important; }
+html.light .dot-grid { background-image: radial-gradient(rgba(0,0,0,0.1) 2px, transparent 2px) !important; }
+html.light .text-primary, html.light .text-primary-fixed-dim { color: #4c8201 !important; }
+html.light .text-secondary-fixed { color: #2d5000 !important; }
+html.light .from-primary { --tw-gradient-from: #5FA04E var(--tw-gradient-from-position) !important; }
+html.light .to-secondary-fixed { --tw-gradient-to: #4c8201 var(--tw-gradient-to-position) !important; }
+html.light .border-primary { border-color: #4c8201 !important; }
+html.light .bg-primary-container { color: #ffffff !important; }
+html.light .text-\[\#0D1117\] { color: #ffffff !important; }
+html.light .hover\:border-primary-fixed-dim:hover { border-color: #4c8201 !important; }
+html.light .hover\:text-primary-fixed-dim:hover { color: #4c8201 !important; }
