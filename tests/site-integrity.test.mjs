@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 
+const require = createRequire(import.meta.url);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ALL_HTML = [
   'index.html',
@@ -56,4 +59,47 @@ test('README.md documents the upgraded zero-build architecture, pages, and test 
   assert.match(readme, /404\.html/);
   assert.match(readme, /node --test/);
   assert.doesNotMatch(readme, /Tailwind CSS \(CDN\)/i);
+});
+
+test('every data-i18n attribute across all 7 HTML files exists in both EN and ID dictionaries', () => {
+  const { PORTFOLIO_DATA } = require(path.join(ROOT, 'assets/js/data.js'));
+  const en = PORTFOLIO_DATA.i18n.en;
+  const id = PORTFOLIO_DATA.i18n.id;
+
+  for (const file of ALL_HTML) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const matches = html.matchAll(/data-i18n(?:-[a-z]+)?="([^"]+)"/g);
+    for (const m of matches) {
+      const key = m[1];
+      assert.ok(Object.prototype.hasOwnProperty.call(en, key), `${file}: missing EN key "${key}"`);
+      assert.ok(Object.prototype.hasOwnProperty.call(id, key), `${file}: missing ID key "${key}"`);
+    }
+  }
+});
+
+test('all JS files pass Node syntax check (--check) with zero syntax errors', () => {
+  const jsDir = path.join(ROOT, 'assets/js');
+  const files = fs.readdirSync(jsDir).filter((f) => f.endsWith('.js'));
+  assert.equal(files.length, 7);
+  for (const f of files) {
+    execFileSync(process.execPath, ['--check', path.join(jsDir, f)], { stdio: 'pipe' });
+  }
+});
+
+test('every HTML page contains all mount IDs expected by page scripts', () => {
+  const expectations = {
+    'index.html': ['site-nav', 'site-footer', 'typing-text', 'home-metrics', 'featured-projects-grid', 'home-capabilities', 'gh-public-repos', 'gh-total-stars', 'gh-followers'],
+    'about.html': ['site-nav', 'site-footer', 'about-principles', 'about-stack-matrix', 'about-interests'],
+    'experience.html': ['site-nav', 'site-footer', 'experience-work', 'experience-edu', 'experience-earlier-list'],
+    'projects.html': ['site-nav', 'site-footer', 'projects-catalog-grid', 'projects-search', 'projects-filter-chips', 'forks-note-bar', 'tab-count-original', 'tab-count-forks'],
+    'contact.html': ['site-nav', 'site-footer', 'contact-form', 'cf-name', 'cf-email', 'cf-topic', 'cf-message', 'cf-copy-btn', 'err-name', 'err-email', 'err-message'],
+    'resume.html': ['resume-print-btn', 'resume-dynamic'],
+    '404.html': ['site-nav', 'site-footer'],
+  };
+  for (const [file, ids] of Object.entries(expectations)) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    for (const id of ids) {
+      assert.ok(html.includes(`id="${id}"`), `${file}: missing expected DOM mount id="${id}"`);
+    }
+  }
 });
