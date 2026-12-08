@@ -24,18 +24,40 @@
         x: 'https://twitter.com/divdev__',
         linktree: 'https://linktr.ee/divdev_',
       },
+      roleItems: [
+        {
+          icon: 'terminal',
+          accent: 'emerald',
+          label: { en: 'Full-Stack Web Developer', id: 'Full-Stack Web Developer' },
+        },
+        {
+          icon: 'code_blocks',
+          accent: 'mint',
+          label: { en: 'Software Engineer', id: 'Software Engineer' },
+        },
+        {
+          icon: 'psychology_alt',
+          accent: 'sky',
+          label: { en: 'Problem Solving', id: 'Problem Solving' },
+        },
+        {
+          icon: 'auto_awesome',
+          accent: 'lime',
+          label: { en: 'AI Enthusiast', id: 'AI Enthusiast' },
+        },
+      ],
       roles: {
         en: [
           'Full-Stack Web Developer',
-          'Laravel & Python Engineer',
-          'AI Integration Builder',
-          'Distributed Systems Enthusiast',
+          'Software Engineer',
+          'Problem Solving',
+          'AI Enthusiast',
         ],
         id: [
           'Full-Stack Web Developer',
-          'Engineer Laravel & Python',
-          'Pengembang Integrasi AI',
-          'Antusias Sistem Terdistribusi',
+          'Software Engineer',
+          'Problem Solving',
+          'AI Enthusiast',
         ],
       },
       githubSnapshot: {

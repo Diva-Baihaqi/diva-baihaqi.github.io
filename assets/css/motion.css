@@ -449,6 +449,247 @@
   transform: rotate(180deg);
 }
 
+/* 12b. Kinetic Terminal Capsule (Hero Interactive Role Switcher) */
+.role-capsule {
+  --role-accent: #6dd672;
+  --role-accent-soft: rgba(109, 214, 114, 0.14);
+  --role-accent-border: rgba(109, 214, 114, 0.34);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.55rem 0.95rem 0.65rem 0.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--role-accent-border);
+  background: var(--bg-surface);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--role-accent-soft) inset;
+  font-family: var(--font-mono);
+  font-size: clamp(0.86rem, 1.3vw, 0.98rem);
+  text-align: left;
+  overflow: hidden;
+  transition:
+    border-color 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    background-color 240ms var(--ease-out);
+}
+
+.role-capsule:hover {
+  transform: translateY(-1px);
+  border-color: var(--role-accent);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 0 22px var(--role-accent-soft);
+}
+
+.role-capsule:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.role-capsule::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 0%, var(--role-accent-soft) 48%, transparent 100%);
+  transform: translateX(-100%);
+  animation: roleCapsuleSheen 5.5s ease-in-out infinite;
+}
+
+@keyframes roleCapsuleSheen {
+  0%, 72% { transform: translateX(-110%); }
+  100% { transform: translateX(120%); }
+}
+
+.role-capsule[data-role-accent="emerald"] {
+  --role-accent: #6dd672;
+  --role-accent-soft: rgba(109, 214, 114, 0.14);
+  --role-accent-border: rgba(109, 214, 114, 0.36);
+}
+
+.role-capsule[data-role-accent="mint"] {
+  --role-accent: #5eead4;
+  --role-accent-soft: rgba(94, 234, 212, 0.14);
+  --role-accent-border: rgba(94, 234, 212, 0.36);
+}
+
+.role-capsule[data-role-accent="sky"] {
+  --role-accent: #7dd3fc;
+  --role-accent-soft: rgba(125, 211, 252, 0.14);
+  --role-accent-border: rgba(125, 211, 252, 0.36);
+}
+
+.role-capsule[data-role-accent="lime"] {
+  --role-accent: #bef264;
+  --role-accent-soft: rgba(190, 242, 100, 0.14);
+  --role-accent-border: rgba(190, 242, 100, 0.36);
+}
+
+[data-theme="light"] .role-capsule {
+  box-shadow: 0 4px 18px rgba(15, 26, 20, 0.08);
+}
+
+[data-theme="light"] .role-capsule[data-role-accent="emerald"] {
+  --role-accent: #1f7a32;
+  --role-accent-soft: rgba(31, 122, 50, 0.11);
+  --role-accent-border: rgba(31, 122, 50, 0.32);
+}
+
+[data-theme="light"] .role-capsule[data-role-accent="mint"] {
+  --role-accent: #0f766e;
+  --role-accent-soft: rgba(15, 118, 110, 0.11);
+  --role-accent-border: rgba(15, 118, 110, 0.32);
+}
+
+[data-theme="light"] .role-capsule[data-role-accent="sky"] {
+  --role-accent: #0369a1;
+  --role-accent-soft: rgba(3, 105, 161, 0.11);
+  --role-accent-border: rgba(3, 105, 161, 0.32);
+}
+
+[data-theme="light"] .role-capsule[data-role-accent="lime"] {
+  --role-accent: #4d7c0f;
+  --role-accent-soft: rgba(77, 124, 15, 0.12);
+  --role-accent-border: rgba(77, 124, 15, 0.34);
+}
+
+.role-icon-badge {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--role-accent-soft);
+  border: 1px solid var(--role-accent-border);
+  color: var(--role-accent);
+  transition: background-color 280ms var(--ease-out), border-color 280ms var(--ease-out), color 280ms var(--ease-out);
+}
+
+.role-icon-pop {
+  animation: roleIconPop 420ms var(--ease-out);
+}
+
+@keyframes roleIconPop {
+  0% { transform: scale(0.55) rotate(-28deg); opacity: 0.25; }
+  65% { transform: scale(1.16) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.role-text-stage {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: min(26ch, 58vw);
+  min-height: 1.5em;
+}
+
+.role-prefix {
+  color: var(--text-muted);
+  font-size: 0.82em;
+  user-select: none;
+}
+
+.role-text {
+  color: var(--role-accent);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 0.08em 0.24em;
+  border-radius: 5px;
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.role-text.is-selecting {
+  background: var(--role-accent-soft);
+  box-shadow: 0 0 0 1px var(--role-accent-border);
+}
+
+.role-text.is-wiping {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.role-text.is-fading {
+  opacity: 0.25;
+}
+
+.role-caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.12em;
+  border-radius: 2px;
+  background: var(--role-accent);
+  box-shadow: 0 0 10px var(--role-accent-soft);
+  animation: roleCaretBlink 920ms step-end infinite;
+  flex-shrink: 0;
+}
+
+@keyframes roleCaretBlink {
+  0%, 54% { opacity: 1; }
+  55%, 100% { opacity: 0.15; }
+}
+
+.role-dots {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 0.35rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.role-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border-default);
+  transition: width 320ms var(--ease-out), background-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
+}
+
+.role-dot.is-active {
+  width: 18px;
+  background: var(--role-accent);
+  box-shadow: 0 0 8px var(--role-accent-soft);
+}
+
+.role-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--border-hairline);
+  pointer-events: none;
+}
+
+.role-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--role-accent) 0%, var(--accent-bright) 100%);
+  will-change: transform;
+}
+
+@media (max-width: 520px) {
+  .role-dots {
+    display: none;
+  }
+  .role-text-stage {
+    min-width: 0;
+  }
+}
+
 /* 13. Strict Reduced-Motion & Print Safeguards */
 @media (prefers-reduced-motion: reduce) {
   .ambient-aurora,
@@ -463,7 +704,10 @@
   .portrait-ring::before,
   .terminal-cursor,
   .theme-spin,
-  .shake-error {
+  .shake-error,
+  .role-capsule::before,
+  .role-icon-pop,
+  .role-caret {
     animation: none;
   }
   .hero-stagger > *,

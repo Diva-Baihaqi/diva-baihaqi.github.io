@@ -60,44 +60,224 @@
     els.forEach(function (el) { obs.observe(el); });
   }
 
-  var typingTimer = null;
+  function getNextRoleIndex(current, total) {
+    if (!total || total <= 0) return 0;
+    return (current + 1) % total;
+  }
+
+  function buildDecodeFrame(targetText, revealedCount, scrambleChar) {
+    var text = String(targetText || '');
+    var count = Math.max(0, Math.min(revealedCount, text.length));
+    if (count >= text.length) return text;
+    var head = scrambleChar || '_';
+    return text.slice(0, count) + head;
+  }
+
+  var roleController = null;
   function initHeroTyping() {
     if (typeof document === 'undefined' || !root.DBLabsData || !root.DBLabsI18n) return;
     var target = document.getElementById('typing-text');
     if (!target) return;
-    if (typingTimer) clearTimeout(typingTimer);
 
+    if (roleController && typeof roleController.destroy === 'function') {
+      roleController.destroy();
+      roleController = null;
+    }
+
+    var capsule = document.getElementById('hero-role-capsule');
+    var iconEl = document.getElementById('role-icon');
+    var dotsWrap = document.getElementById('role-dots');
+    var progressEl = document.getElementById('role-progress');
     var lang = root.DBLabsI18n.getLang();
-    var words = root.DBLabsData.PORTFOLIO_DATA.profile.roles[lang] || root.DBLabsData.PORTFOLIO_DATA.profile.roles.en;
+    var profile = root.DBLabsData.PORTFOLIO_DATA.profile;
+    var items = Array.isArray(profile.roleItems) && profile.roleItems.length
+      ? profile.roleItems
+      : (profile.roles[lang] || profile.roles.en).map(function (label) {
+          return { icon: 'terminal', accent: 'emerald', label: { en: label, id: label } };
+        });
+
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      target.textContent = words[0];
-      return;
-    }
+    var SCRAMBLE_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+/<>_';
+    var timers = [];
+    var rafId = null;
+    var destroyed = false;
+    var paused = false;
+    var index = 0;
 
-    var wordIndex = 0;
-    var charIndex = 0;
-    var deleting = false;
-
-    function tick() {
-      var word = words[wordIndex];
-      charIndex = deleting ? charIndex - 1 : charIndex + 1;
-      target.textContent = word.slice(0, charIndex);
-
-      var delay = deleting ? 42 : 78;
-      if (!deleting && charIndex === word.length) {
-        deleting = true;
-        delay = 1900;
-      } else if (deleting && charIndex === 0) {
-        deleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        delay = 360;
+    function clearAllTimers() {
+      timers.forEach(function (id) { clearTimeout(id); });
+      timers = [];
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
       }
-      typingTimer = setTimeout(tick, delay);
     }
 
-    target.textContent = '';
-    typingTimer = setTimeout(tick, 350);
+    function schedule(fn, ms) {
+      var id = setTimeout(function () {
+        timers = timers.filter(function (t) { return t !== id; });
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+      return id;
+    }
+
+    function applyRoleChrome(item, idx) {
+      if (capsule) capsule.setAttribute('data-role-accent', item.accent || 'emerald');
+      if (iconEl) {
+        iconEl.textContent = item.icon || 'terminal';
+        if (!reduced) {
+          iconEl.classList.remove('role-icon-pop');
+          void iconEl.offsetWidth;
+          iconEl.classList.add('role-icon-pop');
+        }
+      }
+      if (dotsWrap) {
+        var dots = dotsWrap.querySelectorAll('.role-dot');
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('is-active', i === idx);
+        });
+      }
+    }
+
+    function setProgress(ratio) {
+      if (progressEl) {
+        var clamped = Math.max(0, Math.min(1, ratio));
+        progressEl.style.transform = 'scaleX(' + clamped.toFixed(4) + ')';
+      }
+    }
+
+    function getLabel(item) {
+      return root.DBLabsI18n.pick(item.label, lang);
+    }
+
+    // Gentle non-vestibular crossfade mode when OS Reduced Motion is enabled (never freezes on role #1)
+    function startReducedCycle() {
+      var item = items[index];
+      applyRoleChrome(item, index);
+      target.classList.remove('is-selecting', 'is-wiping', 'is-fading');
+      target.textContent = getLabel(item);
+      setProgress(1);
+      schedule(function () {
+        if (paused) {
+          startReducedCycle();
+          return;
+        }
+        target.classList.add('is-fading');
+        schedule(function () {
+          index = getNextRoleIndex(index, items.length);
+          startReducedCycle();
+        }, 220);
+      }, 2800);
+    }
+
+    // Full 3-phase kinetic cycle: Decode+Type -> Hold+Progress -> IDE Highlight Wipe
+    function runRoleCycle(idx) {
+      clearAllTimers();
+      index = idx;
+      var item = items[index];
+      var fullText = getLabel(item);
+      applyRoleChrome(item, index);
+      target.classList.remove('is-selecting', 'is-wiping', 'is-fading');
+      setProgress(0);
+
+      var revealed = 0;
+      var scrambleStep = 0;
+
+      function typeStep() {
+        if (revealed >= fullText.length) {
+          target.textContent = fullText;
+          startHoldPhase();
+          return;
+        }
+        if (scrambleStep === 0 && fullText[revealed] !== ' ') {
+          var glyph = SCRAMBLE_GLYPHS[Math.floor(Math.random() * SCRAMBLE_GLYPHS.length)];
+          target.textContent = buildDecodeFrame(fullText, revealed, glyph);
+          scrambleStep = 1;
+          schedule(typeStep, 22);
+        } else {
+          revealed++;
+          scrambleStep = 0;
+          target.textContent = fullText.slice(0, revealed);
+          schedule(typeStep, 34);
+        }
+      }
+
+      typeStep();
+    }
+
+    function startHoldPhase() {
+      var holdDuration = 2400;
+      var elapsed = 0;
+      var lastTs = performance.now();
+
+      function tickHold(now) {
+        if (destroyed) return;
+        var dt = now - lastTs;
+        lastTs = now;
+        if (!paused && !document.hidden) {
+          elapsed += dt;
+        }
+        var ratio = elapsed / holdDuration;
+        setProgress(ratio);
+        if (ratio >= 1) {
+          rafId = null;
+          runWipeTransition();
+        } else {
+          rafId = requestAnimationFrame(tickHold);
+        }
+      }
+
+      rafId = requestAnimationFrame(tickHold);
+    }
+
+    function runWipeTransition() {
+      target.classList.add('is-selecting');
+      schedule(function () {
+        target.classList.add('is-wiping');
+        schedule(function () {
+          target.classList.remove('is-selecting', 'is-wiping');
+          runRoleCycle(getNextRoleIndex(index, items.length));
+        }, 180);
+      }, 250);
+    }
+
+    function onAdvanceClick() {
+      clearAllTimers();
+      if (reduced) {
+        index = getNextRoleIndex(index, items.length);
+        startReducedCycle();
+      } else {
+        runRoleCycle(getNextRoleIndex(index, items.length));
+      }
+    }
+
+    function onEnter() { paused = true; }
+    function onLeave() { paused = false; }
+
+    if (capsule) {
+      capsule.addEventListener('click', onAdvanceClick);
+      capsule.addEventListener('pointerenter', onEnter);
+      capsule.addEventListener('pointerleave', onLeave);
+    }
+
+    roleController = {
+      destroy: function () {
+        destroyed = true;
+        clearAllTimers();
+        if (capsule) {
+          capsule.removeEventListener('click', onAdvanceClick);
+          capsule.removeEventListener('pointerenter', onEnter);
+          capsule.removeEventListener('pointerleave', onLeave);
+        }
+      },
+    };
+
+    if (reduced) {
+      startReducedCycle();
+    } else {
+      runRoleCycle(0);
+    }
   }
 
   function renderHomeSections() {
@@ -514,5 +694,7 @@
     validateInquiry: validateInquiry,
     formatInquiryText: formatInquiryText,
     buildMailtoUrl: buildMailtoUrl,
+    getNextRoleIndex: getNextRoleIndex,
+    buildDecodeFrame: buildDecodeFrame,
   };
 });

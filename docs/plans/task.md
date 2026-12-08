@@ -1,6 +1,6 @@
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 1 | Motion Stylesheet (`assets/css/motion.css`) | Done | Aurora, canvas, progress rail, spotlight, tilt, sheen, stagger, timeline, spring modals; 2/2 pass |
-| 2 | Zero-Dependency Motion Engine (`assets/js/motion.js`) | Done | Pure math helpers, constellation canvas, pointer physics, count-up, boot, i18n-safe decode; 6/6 pass |
-| 3 | Wire Motion Layer Across Pages & Dynamic Components | Done | Wired across 6 interactive HTML pages + layout/projects/main/github-live hooks; resume print-safe |
-| 4 | Full Verification & Branch Completion | Done | 40/40 automated tests pass (`node --test tests/*.test.mjs`); ready for branch finish |
+| 1 | Inspect current Hero Role Ticker implementation | Done | Audited `index.html`, `data.js`, `main.js` |
+| 2 | Propose 3 kinetic Hero Role animation approaches | Done | User selected Option 1: Kinetic Terminal Capsule (4 roles) |
+| 3 | Confirm brief design spec & commit docs | Done | Saved design & plan; branched `feat/hero-role-capsule` |
+| 4 | Implement Kinetic Terminal Capsule with TDD & verify | Done | 44/44 tests pass (`node --test tests/*.test.mjs`); ready for branch finish |

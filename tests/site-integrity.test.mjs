@@ -106,7 +106,7 @@ test('interactive pages wire motion.css and motion.js while resume.html stays ca
 
 test('every HTML page contains all mount IDs expected by page scripts', () => {
   const expectations = {
-    'index.html': ['site-nav', 'site-footer', 'typing-text', 'home-metrics', 'featured-projects-grid', 'home-capabilities', 'gh-public-repos', 'gh-total-stars', 'gh-followers'],
+    'index.html': ['site-nav', 'site-footer', 'hero-role-capsule', 'role-icon', 'typing-text', 'role-dots', 'role-progress', 'home-metrics', 'featured-projects-grid', 'home-capabilities', 'gh-public-repos', 'gh-total-stars', 'gh-followers'],
     'about.html': ['site-nav', 'site-footer', 'about-principles', 'about-stack-matrix', 'about-interests'],
     'experience.html': ['site-nav', 'site-footer', 'experience-work', 'experience-edu', 'experience-earlier-list'],
     'projects.html': ['site-nav', 'site-footer', 'projects-catalog-grid', 'projects-search', 'projects-filter-chips', 'forks-note-bar', 'tab-count-original', 'tab-count-forks'],

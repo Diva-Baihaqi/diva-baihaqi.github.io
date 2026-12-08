@@ -45,10 +45,25 @@
             <span data-i18n="hero.greeting">Hi, I'm</span><br />
             <span class="gradient-text">Diva Baihaqi</span>
           </h1>
-          <div class="hero-role-line" aria-live="polite">
-            <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
-            <span><span id="typing-text">Full-Stack Web Developer</span><span class="typing-cursor" aria-hidden="true"></span></span>
-          </div>
+          <button type="button" class="role-capsule" id="hero-role-capsule" data-role-accent="emerald" aria-live="polite" title="Click to cycle roles">
+            <span class="role-icon-badge" aria-hidden="true">
+              <span class="material-symbols-outlined" id="role-icon">terminal</span>
+            </span>
+            <span class="role-text-stage">
+              <span class="role-prefix" aria-hidden="true">&gt;_</span>
+              <span class="role-text" id="typing-text">Full-Stack Web Developer</span>
+              <span class="role-caret" aria-hidden="true"></span>
+            </span>
+            <span class="role-dots" id="role-dots" aria-hidden="true">
+              <span class="role-dot is-active"></span>
+              <span class="role-dot"></span>
+              <span class="role-dot"></span>
+              <span class="role-dot"></span>
+            </span>
+            <span class="role-progress-track" aria-hidden="true">
+              <span class="role-progress-fill" id="role-progress"></span>
+            </span>
+          </button>
           <p class="hero-lead" data-i18n="hero.lead">
             Full-Stack Developer &amp; Informatics Engineering student crafting reliable Laravel, Python, and Node.js systems—augmented with practical AI assistants and automated tests.
           </p>
