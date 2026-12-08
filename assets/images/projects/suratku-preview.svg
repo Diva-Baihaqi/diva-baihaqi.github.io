@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1218"/>
+      <stop offset="100%" stop-color="#111C22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6DD672"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#6DD672" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <!-- Window chrome -->
+  <rect x="44" y="36" width="872" height="468" rx="16" fill="#111820" stroke="#6DD672" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="44" y="36" width="872" height="44" rx="16" fill="#16202A"/>
+  <rect x="44" y="64" width="872" height="16" fill="#16202A"/>
+  <circle cx="72" cy="58" r="6" fill="#F87171" fill-opacity="0.8"/>
+  <circle cx="92" cy="58" r="6" fill="#FBBF24" fill-opacity="0.8"/>
+  <circle cx="112" cy="58" r="6" fill="#6DD672" fill-opacity="0.9"/>
+  <text x="142" y="63" fill="#9CA8A0" font-family="monospace" font-size="13">suratku.local:50000/admin/dashboard</text>
+  <rect x="780" y="47" width="114" height="22" rx="11" fill="#6DD672" fill-opacity="0.14" stroke="#6DD672" stroke-opacity="0.35"/>
+  <text x="802" y="62" fill="#A7F3A0" font-family="monospace" font-size="11">CSRF + RBAC</text>
+  <!-- Sidebar -->
+  <rect x="44" y="80" width="188" height="424" fill="#0E151C"/>
+  <line x1="232" y1="80" x2="232" y2="504" stroke="#6DD672" stroke-opacity="0.14"/>
+  <rect x="64" y="104" width="32" height="32" rx="8" fill="url(#accent)"/>
+  <path d="M72 114H88V126H72V114ZM72 114L80 121L88 114" stroke="#08130B" stroke-width="2" stroke-linejoin="round"/>
+  <text x="106" y="121" fill="#EDF2EC" font-family="sans-serif" font-weight="700" font-size="17">SuratKu</text>
+  <text x="106" y="136" fill="#6DD672" font-family="monospace" font-size="10">DIGITAL ARCHIVE</text>
+  <!-- Nav items -->
+  <rect x="60" y="160" width="156" height="34" rx="8" fill="#6DD672" fill-opacity="0.16" stroke="#6DD672" stroke-opacity="0.3"/>
+  <text x="78" y="182" fill="#A7F3A0" font-family="sans-serif" font-weight="600" font-size="13">Dashboard</text>
+  <text x="78" y="220" fill="#9CA8A0" font-family="sans-serif" font-size="13">Surat Masuk</text>
+  <text x="78" y="254" fill="#9CA8A0" font-family="sans-serif" font-size="13">Surat Keluar</text>
+  <text x="78" y="288" fill="#9CA8A0" font-family="sans-serif" font-size="13">Activity Audit Log</text>
+  <text x="78" y="322" fill="#9CA8A0" font-family="sans-serif" font-size="13">Role Management</text>
+  <!-- Main stats -->
+  <rect x="256" y="104" width="196" height="92" rx="12" fill="#16212B" stroke="#6DD672" stroke-opacity="0.18"/>
+  <text x="274" y="130" fill="#9CA8A0" font-family="monospace" font-size="11">SURAT MASUK</text>
+  <text x="274" y="168" fill="#EDF2EC" font-family="sans-serif" font-weight="700" font-size="30">1,248</text>
+  <text x="368" y="166" fill="#6DD672" font-family="monospace" font-size="12">+14%</text>
+
+  <rect x="472" y="104" width="196" height="92" rx="12" fill="#16212B" stroke="#6DD672" stroke-opacity="0.18"/>
+  <text x="490" y="130" fill="#9CA8A0" font-family="monospace" font-size="11">SURAT KELUAR</text>
+  <text x="490" y="168" fill="#EDF2EC" font-family="sans-serif" font-weight="700" font-size="30">894</text>
+  <text x="562" y="166" fill="#6DD672" font-family="monospace" font-size="12">VERIFIED</text>
+
+  <rect x="688" y="104" width="204" height="92" rx="12" fill="#16212B" stroke="#6DD672" stroke-opacity="0.18"/>
+  <text x="706" y="130" fill="#9CA8A0" font-family="monospace" font-size="11">ARCHIVE SECURITY</text>
+  <text x="706" y="168" fill="#6DD672" font-family="sans-serif" font-weight="700" font-size="24">Bcrypt + CSURF</text>
+  <!-- Table panel -->
+  <rect x="256" y="216" width="636" height="264" rx="12" fill="#151E27" stroke="#6DD672" stroke-opacity="0.15"/>
+  <text x="276" y="248" fill="#EDF2EC" font-family="sans-serif" font-weight="600" font-size="15">Recent Correspondence &amp; Audit Trail</text>
+  <text x="748" y="248" fill="#6DD672" font-family="monospace" font-size="11">Node.js · Express · EJS</text>
+  <line x1="256" y1="264" x2="892" y2="264" stroke="#6DD672" stroke-opacity="0.12"/>
+  <!-- Rows -->
+  <rect x="276" y="280" width="596" height="44" rx="8" fill="#1A2530"/>
+  <text x="292" y="307" fill="#6DD672" font-family="monospace" font-size="12">001/SK/XI/2025</text>
+  <text x="424" y="307" fill="#EDF2EC" font-family="sans-serif" font-size="13">Undangan Rapat Koordinasi Pelayanan</text>
+  <rect x="780" y="291" width="76" height="22" rx="11" fill="#6DD672" fill-opacity="0.18"/>
+  <text x="795" y="306" fill="#A7F3A0" font-family="monospace" font-size="11">INBOUND</text>
+
+  <rect x="276" y="336" width="596" height="44" rx="8" fill="#1A2530"/>
+  <text x="292" y="363" fill="#6DD672" font-family="monospace" font-size="12">042/SKL/XI/2025</text>
+  <text x="424" y="363" fill="#EDF2EC" font-family="sans-serif" font-size="13">Surat Tugas Digitalisasi Arsip Instansi</text>
+  <rect x="780" y="347" width="76" height="22" rx="11" fill="#38BDF8" fill-opacity="0.16"/>
+  <text x="791" y="362" fill="#7DD3FC" font-family="monospace" font-size="11">OUTBOUND</text>
+
+  <rect x="276" y="392" width="596" height="44" rx="8" fill="#1A2530"/>
+  <text x="292" y="419" fill="#6DD672" font-family="monospace" font-size="12">043/SKL/XI/2025</text>
+  <text x="424" y="419" fill="#EDF2EC" font-family="sans-serif" font-size="13">Berita Acara Verifikasi Dokumen Publik</text>
+  <rect x="780" y="403" width="76" height="22" rx="11" fill="#6DD672" fill-opacity="0.18"/>
+  <text x="794" y="418" fill="#A7F3A0" font-family="monospace" font-size="11">ARCHIVED</text>
+  <text x="276" y="464" fill="#6D7B72" font-family="monospace" font-size="11">MySQL2 · Express-Session · Bootstrap 5 · Feather Icons · Dark/Light UI</text>
+</svg>
