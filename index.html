@@ -1,192 +1,229 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Diva Baihaqi - Portfolio Home</title>
-    <meta name="description" content="Personal portfolio of Diva Baihaqi — Full-Stack Developer, AI Engineer, and IT Enthusiast based in Cirebon, West Java."/>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="assets/style.css"/>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: { extend: {
-                "colors": { "primary-fixed-dim":"#93d87e","surface-container-highest":"#32362f","secondary-fixed":"#b6f572","surface-variant":"#32362f","primary-fixed":"#aef598","tertiary-fixed":"#ffd8e7","on-secondary":"#1d3700","error":"#ffb4ab","on-surface":"#e0e4d9","secondary-fixed-dim":"#9bd859","surface-container-low":"#191d17","primary":"#93d87e","on-background":"#e0e4d9","on-tertiary-container":"#550437","on-surface-variant":"#c1c9b9","on-error":"#690005","secondary-container":"#4c8201","error-container":"#93000a","background":"#11140f","surface-container-high":"#272b24","on-secondary-fixed-variant":"#2d5000","surface-dim":"#11140f","secondary":"#9bd859","inverse-on-surface":"#2d322b","tertiary":"#ffafd3","on-primary-fixed-variant":"#115207","surface":"#11140f","primary-container":"#5fa04e","on-secondary-container":"#f9ffeb","surface-container":"#1d211a","surface-tint":"#93d87e","on-error-container":"#ffdad6","outline":"#8b9384","surface-bright":"#363a33","on-primary":"#033900","surface-container-lowest":"#0b0f0a","inverse-primary":"#2d6b20","inverse-surface":"#e0e4d9","on-tertiary":"#5e0c3e","tertiary-container":"#d470a2","tertiary-fixed-dim":"#ffafd3","on-tertiary-fixed-variant":"#7a2655","outline-variant":"#41493d","on-tertiary-fixed":"#3d0026","on-primary-container":"#023200" },
-                "borderRadius": { "DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem" },
-                "spacing": { "base":"4px","container-max":"1280px","md":"1.5rem","gutter":"24px","xs":"0.5rem","lg":"2.5rem","sm":"1rem","xl":"4rem" },
-                "fontFamily": { "h1":["Space Grotesk"],"code-sm":["JetBrains Mono"],"body-md":["Inter"],"h3":["Space Grotesk"],"h2":["Space Grotesk"],"label-caps":["JetBrains Mono"],"body-lg":["Inter"] },
-                "fontSize": { "h1":["3.5rem",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"700"}],"code-sm":["0.875rem",{"lineHeight":"1.5","fontWeight":"400"}],"body-md":["1rem",{"lineHeight":"1.6","fontWeight":"400"}],"h3":["1.5rem",{"lineHeight":"1.3","fontWeight":"600"}],"h2":["2.25rem",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"600"}],"label-caps":["0.75rem",{"lineHeight":"1","letterSpacing":"0.1em","fontWeight":"700"}],"body-lg":["1.125rem",{"lineHeight":"1.7","fontWeight":"400"}] }
-            }}
-        }
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diva Baihaqi (DBLabs.) — Full-Stack Developer &amp; AI Builder</title>
+  <meta name="description" content="Personal engineering portfolio of Diva Baihaqi (DBLabs.) — Full-Stack Developer specializing in Laravel, PHP, Python Flask, Node.js, and practical AI integration in Cirebon, Indonesia." />
+  <link rel="canonical" href="https://diva-baihaqi.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://diva-baihaqi.github.io/" />
+  <meta property="og:title" content="Diva Baihaqi (DBLabs.) — Full-Stack Developer &amp; AI Builder" />
+  <meta property="og:description" content="Explore 7 original GitHub engineering projects including SIPABIS (Laravel 11 + 230+ tests), SIPAD (Flask + Gemini AI), and ConcertX (Redis Distributed Mutex)." />
+  <meta property="og:image" content="https://diva-baihaqi.github.io/assets/images/projects/sipabis-home.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@divdev__" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
 </head>
-<body class="bg-[#0D1117] text-on-background dot-grid min-h-screen flex flex-col font-body-md antialiased overflow-x-hidden relative">
-    <div class="fixed inset-0 pointer-events-none z-[-1] dot-grid"></div>
-    <div class="fixed top-20 left-10 w-96 h-96 bg-primary-container/10 rounded-full blur-[100px] pointer-events-none z-[-1]"></div>
-    <div class="fixed bottom-20 right-10 w-96 h-96 bg-secondary-fixed/10 rounded-full blur-[100px] pointer-events-none z-[-1]"></div>
+<body data-page="home">
+  <a class="skip-link" href="#main-content" data-i18n="skip.content">Skip to main content</a>
 
-    <nav class="bg-slate-900/50 backdrop-blur-lg font-['Space_Grotesk'] antialiased sticky top-0 z-50 w-full border-b border-[#8CC84B]/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
-        <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
-            <a class="text-2xl font-bold tracking-tighter text-[#5FA04E]" href="index.html">DBLabs.</a>
-            <div class="hidden md:flex gap-8 items-center">
-                <a class="text-[#8CC84B] font-bold relative after:content-['\2022'] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 transition-all duration-200" href="index.html">Home</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-all duration-200" href="about.html">About</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-all duration-200" href="experience.html">Experience</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-all duration-200" href="projects.html">Projects</a>
-            </div>
-            <div class="flex items-center gap-1 md:gap-2">
-                <button id="theme-toggle" class="text-slate-400 hover:text-[#8CC84B] focus:outline-none p-2 transition-colors rounded-full glass-card w-10 h-10 flex items-center justify-center mr-1">
-                    <span id="theme-icon" class="material-symbols-outlined">light_mode</span>
-                </button>
-                <a href="resume.html" target="_blank" class="bg-primary-container text-[#0D1117] px-4 md:px-6 py-2 rounded font-h3 text-body-md font-semibold hover:shadow-[0_0_20px_rgba(67,176,42,0.3)] transition-all inline-block scale-95 active:scale-90">Download CV</a>
-                <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-[#8CC84B] focus:outline-none p-1 md:p-2">
-                    <span class="material-symbols-outlined text-3xl">menu</span>
-                </button>
-            </div>
+  <header class="site-nav" id="site-nav"></header>
+
+  <main id="main-content">
+    <!-- Hero Split -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div>
+            <span class="badge badge-live">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">Available for Opportunities · Cirebon, ID</span>
+            </span>
+          </div>
+          <h1>
+            <span data-i18n="hero.greeting">Hi, I'm</span><br />
+            <span class="gradient-text">Diva Baihaqi</span>
+          </h1>
+          <div class="hero-role-line" aria-live="polite">
+            <span class="material-symbols-outlined" aria-hidden="true">terminal</span>
+            <span><span id="typing-text">Full-Stack Web Developer</span><span class="typing-cursor" aria-hidden="true"></span></span>
+          </div>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Full-Stack Developer &amp; Informatics Engineering student crafting reliable Laravel, Python, and Node.js systems—augmented with practical AI assistants and automated tests.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="projects.html">
+              <span class="material-symbols-outlined" aria-hidden="true">folder_code</span>
+              <span data-i18n="hero.cta.projects">Explore Projects</span>
+            </a>
+            <a class="btn btn-secondary" href="contact.html">
+              <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+              <span data-i18n="hero.cta.contact">Get In Touch</span>
+            </a>
+            <a class="btn btn-ghost" href="resume.html">
+              <span class="material-symbols-outlined" aria-hidden="true">description</span>
+              <span data-i18n="hero.cta.cv">Inspect Resume</span>
+            </a>
+          </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-xl border-b border-[#8CC84B]/10 absolute w-full left-0 shadow-lg top-20">
-            <div class="flex flex-col px-6 py-4 gap-4">
-                <a class="text-[#8CC84B] font-bold" href="index.html">Home</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-colors" href="about.html">About</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-colors" href="experience.html">Experience</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-colors" href="projects.html">Projects</a>
+
+        <div class="hero-visual reveal delay-1">
+          <div class="card portrait-card">
+            <div class="portrait-frame">
+              <img src="assets/images/profile.webp" alt="Portrait illustration of Diva Baihaqi" width="132" height="132" />
             </div>
+            <div class="portrait-meta">
+              <h3>Diva Baihaqi <span class="mono text-accent" style="font-size:0.82rem;">@divdev_</span></h3>
+              <p data-i18n="hero.portrait.role">Full-Stack Developer · AI Builder</p>
+              <p class="mono text-muted" style="font-size:0.76rem;margin-top:0.2rem;" data-i18n="hero.portrait.loc">Cirebon, West Java (UTC+7)</p>
+              <div class="portrait-badges">
+                <span class="tag tag-accent">Laravel 11</span>
+                <span class="tag">Python Flask</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Gemini AI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="terminal-card" aria-label="Developer profile summary">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+              <span data-i18n="hero.terminal.title">diva@dblabs: ~/profile.json</span>
+              <span>bash</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="t-prompt">$</span> cat stack.json</div>
+              <div>{</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"core"</span>: [<span class="t-str">"Laravel 11"</span>, <span class="t-str">"PHP 8.2"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"Node.js"</span>],</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"data"</span>: [<span class="t-str">"MySQL 8"</span>, <span class="t-str">"Redis SET NX"</span>, <span class="t-str">"MongoDB"</span>],</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"ai"</span>: <span class="t-str">"Google Gemini &amp; Multi-Provider LLM"</span>,</div>
+              <div>&nbsp;&nbsp;<span class="t-key">"education"</span>: <span class="t-val">"UMC Informatics · GPA 3.89"</span></div>
+              <div>}</div>
+            </div>
+          </div>
         </div>
-    </nav>
+      </div>
+    </section>
 
-    <main class="flex-grow z-10 w-full max-w-container-max mx-auto px-gutter py-xl">
+    <!-- Verified Metrics Strip -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="metrics-strip reveal" id="home-metrics"></div>
+      </div>
+    </section>
 
-        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter min-h-[716px] items-center mb-xl fade-up-element">
-            <div class="md:col-span-7 flex flex-col gap-sm">
-                <div class="inline-flex items-center gap-2 bg-[#161B22] border border-outline/30 px-4 py-2 rounded-full w-max text-primary-fixed-dim font-code-sm text-code-sm">
-                    <span class="animate-pulse w-2 h-2 rounded-full bg-[#43B02A] shadow-[0_0_10px_#43B02A]"></span>
-                    👋 Welcome
-                </div>
-                <h1 class="font-h1 text-h1 text-on-surface">
-                    Hi, I'm <br/>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary-fixed">Diva Baihaqi</span>
-                </h1>
-                <p class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">terminal</span>
-                    <span id="typing-text" class="border-r-2 border-primary pr-1"></span>
-                </p>
-                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-4">
-                    Building robust, scalable applications with precision. Passionate about modern web technologies, cloud architecture, and crafting efficient code that drives impact.
-                </p>
-                <div class="flex gap-4 mt-8">
-                    <a href="projects.html" class="bg-primary-container text-[#0D1117] px-8 py-3 rounded font-h3 text-body-md font-semibold hover:shadow-[0_0_20px_rgba(67,176,42,0.3)] transition-all">View My Work</a>
-                    <a href="about.html" class="border border-outline/50 text-on-surface px-8 py-3 rounded font-h3 text-body-md font-semibold hover:border-primary-fixed-dim hover:text-primary-fixed-dim hover:shadow-[0_0_20px_rgba(67,176,42,0.3)] transition-all">Get In Touch</a>
-                </div>
-            </div>
-            <div class="md:col-span-5 relative flex justify-center items-center mt-10 md:mt-0">
-                <div class="relative w-72 h-72 rounded-xl p-1 bg-gradient-to-br from-primary/50 to-transparent">
-                    <div class="w-full h-full rounded-lg overflow-hidden bg-[#161B22] border border-outline/30">
-                        <img alt="Profile" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-500" src="image/profile.jpg"/>
-                    </div>
-                </div>
-                <div class="absolute -top-4 right-10 glass-card p-3 rounded-lg shadow-lg animate-bounce" style="animation-duration: 3s;">
-                    <span class="material-symbols-outlined text-primary-fixed" style="font-variation-settings: 'FILL' 1;">javascript</span>
-                </div>
-                <div class="absolute bottom-10 -left-6 glass-card p-3 rounded-lg shadow-lg animate-bounce" style="animation-duration: 4s; animation-delay: 1s;">
-                    <span class="material-symbols-outlined text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">cloud</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-xl fade-up-element delay-100">
-            <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center group btn-glow transition-all">
-                <span class="font-h2 text-h2 text-primary-fixed-dim">6+</span>
-                <span class="font-label-caps text-label-caps text-on-surface-variant mt-2 tracking-widest">PROJECTS</span>
-            </div>
-            <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center group btn-glow transition-all">
-                <span class="font-h2 text-h2 text-primary-fixed-dim">50+</span>
-                <span class="font-label-caps text-label-caps text-on-surface-variant mt-2 tracking-widest">ARTICLES</span>
-            </div>
-            <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center group btn-glow transition-all">
-                <span class="font-h2 text-h2 text-primary-fixed-dim">3.89</span>
-                <span class="font-label-caps text-label-caps text-on-surface-variant mt-2 tracking-widest">GPA</span>
-            </div>
-            <div class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center group btn-glow transition-all">
-                <span class="font-h2 text-h2 text-primary-fixed-dim">5+</span>
-                <span class="font-label-caps text-label-caps text-on-surface-variant mt-2 tracking-widest">CERTS</span>
-            </div>
-        </section>
-
-        <section class="mb-xl fade-up-element delay-200">
-            <div class="flex justify-between items-end mb-8 border-b border-outline/20 pb-4">
-                <div>
-                    <h2 class="font-h2 text-h2 text-on-surface">Featured Projects</h2>
-                    <p class="font-code-sm text-code-sm text-primary mt-2">~/portfolio/projects --latest</p>
-                </div>
-                <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="projects.html">View All <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass-card rounded-xl overflow-hidden group hover:border-[#8CC84B] transition-all">
-                    <div class="h-48 bg-[#161B22] border-b border-outline/20 relative">
-                        <div class="absolute top-0 left-0 w-full h-8 bg-surface-container-high flex items-center px-3 gap-2 border-b border-outline/20">
-                            <div class="w-3 h-3 rounded-full bg-error"></div>
-                            <div class="w-3 h-3 rounded-full bg-secondary"></div>
-                            <div class="w-3 h-3 rounded-full bg-primary-container"></div>
-                        </div>
-                        <img alt="SIPAD Dashboard" class="w-full h-full object-cover mt-8 opacity-60 group-hover:opacity-100 transition-opacity" src="image/project/sipad.png"/>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="font-h3 text-h3 text-on-surface mb-2">SIPAD-CIAWIASIH</h3>
-                        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Sistem Informasi Pelayanan Administrasi Desa Ciawiasih (SIPAD) terintegrasi AI Chatbot untuk membantu mempermudah masyarakat mendapatkan informasi seputar layanan administrasi Desa Ciawiasih.</p>
-                        <div class="flex gap-2 mb-4">
-                            <span class="px-2 py-1 bg-primary/10 text-primary-fixed-dim rounded font-code-sm text-[10px]">Python</span>
-                            <span class="px-2 py-1 bg-primary/10 text-primary-fixed-dim rounded font-code-sm text-[10px]">Flask</span>
-                            <span class="px-2 py-1 bg-primary/10 text-primary-fixed-dim rounded font-code-sm text-[10px]">MySQL</span>
-                        </div>
-                        <div class="flex gap-4 border-t border-outline-variant/30 pt-4">
-                            <a class="flex items-center gap-2 font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="https://github.com/Diva-Baihaqi/SIPAD-CIAWIASIH" target="_blank">
-                                <span class="material-symbols-outlined text-xl">code</span> GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-[#0D1117] font-['Space_Grotesk'] text-sm w-full border-t border-[#5FA04E]/10 pt-12 pb-8 mt-20 relative z-10">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-            <span class="text-lg font-bold text-[#5FA04E]">DBLabs.</span>
-            <div class="flex gap-6">
-                <a class="text-slate-500 hover:text-[#8CC84B] transition-colors" href="index.html">Home</a>
-                <a class="text-slate-500 hover:text-[#8CC84B] transition-colors" href="about.html">About</a>
-                <a class="text-slate-500 hover:text-[#8CC84B] transition-colors" href="experience.html">Experience</a>
-                <a class="text-slate-500 hover:text-[#8CC84B] transition-colors" href="projects.html">Projects</a>
-            </div>
-            <div class="flex items-center gap-4">
-                <span class="text-slate-500">© 2026 DBLabs. Built with ❤️</span>
-                <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="text-slate-500 hover:text-[#5FA04E] transition-colors p-2 glass-card rounded-full flex items-center justify-center cursor-pointer">
-                    <span class="material-symbols-outlined">arrow_upward</span>
-                </button>
-            </div>
+    <!-- Featured Flagship Projects (3 balanced cards) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker" data-i18n="home.featured.kicker">~/portfolio/flagships</div>
+            <h2 data-i18n="home.featured.title">Featured Projects</h2>
+            <p class="section-subtitle" data-i18n="home.featured.sub">
+              Real production-grade architectures and public repositories shipped end-to-end.
+            </p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="projects.html">
+            <span data-i18n="home.featured.all">View All 7 Repos</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
         </div>
-    </footer>
+        <div class="grid grid-3 reveal delay-1" id="featured-projects-grid"></div>
+      </div>
+    </section>
 
-    <script src="assets/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const textElement = document.getElementById('typing-text');
-            if (!textElement) return;
-            const words = ['Full-Stack Developer', 'AI Engineer', 'Problem Solver', 'IT Enthusiast'];
-            let wordIndex = 0, charIndex = 0, isDeleting = false, typeSpeed = 100;
-            function type() {
-                const currentWord = words[wordIndex];
-                if (isDeleting) { textElement.innerText = currentWord.substring(0, charIndex - 1); charIndex--; typeSpeed = 50; }
-                else { textElement.innerText = currentWord.substring(0, charIndex + 1); charIndex++; typeSpeed = 100; }
-                if (!isDeleting && charIndex === currentWord.length) { isDeleting = true; typeSpeed = 2000; }
-                else if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; typeSpeed = 500; }
-                setTimeout(type, typeSpeed);
-            }
-            setTimeout(type, 1000);
-        });
-    </script>
+    <!-- Capabilities Bento -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker" data-i18n="home.cap.kicker">~/capabilities</div>
+            <h2 data-i18n="home.cap.title">What I Build</h2>
+            <p class="section-subtitle" data-i18n="home.cap.sub">
+              Practical software engineering bridging backend reliability, AI integration, and clear UI.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-2 reveal delay-1" id="home-capabilities"></div>
+      </div>
+    </section>
+
+    <!-- Open-Source Footprint -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="card github-banner reveal">
+          <div>
+            <div class="section-kicker" data-i18n="home.gh.kicker">~/github/Diva-Baihaqi</div>
+            <h2 data-i18n="home.gh.title">Open-Source Footprint</h2>
+            <p class="section-subtitle" data-i18n="home.gh.sub">
+              Every project on this portfolio maps directly to a real public repository—complete with source code, documentation, and verification.
+            </p>
+            <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Diva-Baihaqi" target="_blank" rel="noopener noreferrer">
+                <span class="material-symbols-outlined" aria-hidden="true">code</span>
+                <span data-i18n="home.gh.cta">Visit GitHub Profile</span>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="projects.html">
+                <span data-i18n="home.featured.all">View All 7 Repos</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+          <div class="github-mini-stats">
+            <div class="gh-stat-box">
+              <div class="gh-stat-num" id="gh-public-repos">13</div>
+              <div class="gh-stat-lbl" data-i18n="home.gh.repos">Public Repos</div>
+            </div>
+            <div class="gh-stat-box">
+              <div class="gh-stat-num" id="gh-total-stars">5</div>
+              <div class="gh-stat-lbl" data-i18n="home.gh.stars">Total Stars</div>
+            </div>
+            <div class="gh-stat-box">
+              <div class="gh-stat-num" id="gh-followers">8</div>
+              <div class="gh-stat-lbl" data-i18n="home.gh.followers">Followers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="card cta-panel reveal">
+          <div>
+            <div class="section-kicker" data-i18n="home.cta.kicker">~/collaborate</div>
+            <h2 data-i18n="home.cta.title">Have a system to build or a role to fill?</h2>
+            <p class="section-subtitle" data-i18n="home.cta.sub">
+              Open to Full-Stack / Backend roles, internships, and selective freelance engineering projects.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a class="btn btn-primary" href="contact.html">
+              <span class="material-symbols-outlined" aria-hidden="true">send</span>
+              <span data-i18n="home.cta.btn">Start a Conversation</span>
+            </a>
+            <button type="button" class="btn btn-secondary" data-copy-email>
+              <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+              <span data-i18n="contact.copy">Copy Email</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/github-live.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

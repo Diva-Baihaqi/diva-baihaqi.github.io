@@ -1,208 +1,99 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Diva Baihaqi - Projects</title>
-    <meta name="description" content="Portfolio of projects by Diva Baihaqi — Full-Stack Developer and AI Engineer."/>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="assets/style.css"/>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: { extend: {
-                "colors": { "primary-fixed-dim":"#93d87e","surface-container-highest":"#32362f","secondary-fixed":"#b6f572","surface-variant":"#32362f","primary-fixed":"#aef598","tertiary-fixed":"#ffd8e7","on-secondary":"#1d3700","error":"#ffb4ab","on-surface":"#e0e4d9","secondary-fixed-dim":"#9bd859","surface-container-low":"#191d17","primary":"#93d87e","on-background":"#e0e4d9","on-tertiary-container":"#550437","on-surface-variant":"#c1c9b9","on-error":"#690005","secondary-container":"#4c8201","error-container":"#93000a","background":"#11140f","surface-container-high":"#272b24","on-secondary-fixed-variant":"#2d5000","surface-dim":"#11140f","secondary":"#9bd859","inverse-on-surface":"#2d322b","tertiary":"#ffafd3","on-primary-fixed-variant":"#115207","surface":"#11140f","primary-container":"#5fa04e","on-secondary-container":"#f9ffeb","surface-container":"#1d211a","surface-tint":"#93d87e","on-error-container":"#ffdad6","outline":"#8b9384","surface-bright":"#363a33","on-primary":"#033900","surface-container-lowest":"#0b0f0a","inverse-primary":"#2d6b20","inverse-surface":"#e0e4d9","on-tertiary":"#5e0c3e","tertiary-container":"#d470a2","tertiary-fixed-dim":"#ffafd3","on-tertiary-fixed-variant":"#7a2655","outline-variant":"#41493d","on-tertiary-fixed":"#3d0026","on-primary-container":"#023200" },
-                "borderRadius": { "DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem" },
-                "spacing": { "base":"4px","container-max":"1280px","md":"1.5rem","gutter":"24px","xs":"0.5rem","lg":"2.5rem","sm":"1rem","xl":"4rem" },
-                "fontFamily": { "h1":["Space Grotesk"],"code-sm":["JetBrains Mono"],"body-md":["Inter"],"h3":["Space Grotesk"],"h2":["Space Grotesk"],"label-caps":["JetBrains Mono"],"body-lg":["Inter"] },
-                "fontSize": { "h1":["3.5rem",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"700"}],"code-sm":["0.875rem",{"lineHeight":"1.5","fontWeight":"400"}],"body-md":["1rem",{"lineHeight":"1.6","fontWeight":"400"}],"h3":["1.5rem",{"lineHeight":"1.3","fontWeight":"600"}],"h2":["2.25rem",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"600"}],"label-caps":["0.75rem",{"lineHeight":"1","letterSpacing":"0.1em","fontWeight":"700"}],"body-lg":["1.125rem",{"lineHeight":"1.7","fontWeight":"400"}] }
-            }}
-        }
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &amp; Repositories — Diva Baihaqi (DBLabs.)</title>
+  <meta name="description" content="Complete catalog of all 7 original GitHub projects and 5 curated learning forks by Diva Baihaqi, including SIPABIS-Demo, SIPAD-CIAWIASIH, Warung-Digital, ConcertX, SuratKu, and Awesome-Codex." />
+  <link rel="canonical" href="https://diva-baihaqi.github.io/projects.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://diva-baihaqi.github.io/projects.html" />
+  <meta property="og:title" content="Projects &amp; Repositories — Diva Baihaqi (DBLabs.)" />
+  <meta property="og:description" content="Interactive case studies, live screenshots, and GitHub links for every public repository by Diva Baihaqi." />
+  <meta property="og:image" content="https://diva-baihaqi.github.io/assets/images/projects/sipabis-home.webp" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
 </head>
-<body class="bg-[#0D1117] text-on-background dot-grid min-h-screen flex flex-col font-body-md antialiased overflow-x-hidden relative">
-    <div class="fixed inset-0 pointer-events-none z-[-1] dot-grid"></div>
-    <div class="fixed top-20 left-10 w-96 h-96 bg-primary-container/10 rounded-full blur-[100px] pointer-events-none z-[-1]"></div>
-    <div class="fixed bottom-20 right-10 w-96 h-96 bg-secondary-fixed/10 rounded-full blur-[100px] pointer-events-none z-[-1]"></div>
+<body data-page="projects">
+  <a class="skip-link" href="#main-content" data-i18n="skip.content">Skip to main content</a>
 
-    <nav class="bg-slate-900/50 backdrop-blur-lg font-['Space_Grotesk'] antialiased sticky top-0 z-50 w-full border-b border-[#8CC84B]/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
-        <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
-            <a class="text-2xl font-bold tracking-tighter text-[#5FA04E]" href="index.html">DBLabs.</a>
-            <div class="hidden md:flex gap-8 items-center">
-                <a class="text-slate-400 hover:text-slate-100 transition-all duration-200" href="index.html">Home</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-all duration-200" href="about.html">About</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-all duration-200" href="experience.html">Experience</a>
-                <a class="text-[#8CC84B] font-bold relative after:content-['\2022'] after:absolute after:-bottom-2 after:left-1/2 after:-translate-x-1/2 transition-all duration-200" href="projects.html">Projects</a>
+  <header class="site-nav" id="site-nav"></header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="section-kicker" data-i18n="projects.kicker">~/github/repositories</div>
+        <h1 data-i18n="projects.title">Projects &amp; Repositories</h1>
+        <p class="section-subtitle" data-i18n="projects.sub">
+          Every original engineering project from github.com/Diva-Baihaqi with architectural case studies—plus curated learning forks neatly separated.
+        </p>
+        <div class="page-hero-bar"></div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="projects-controls reveal">
+          <div class="projects-top-bar">
+            <div class="source-tabs" role="tablist" aria-label="Repository source">
+              <button type="button" class="source-tab is-active" role="tab" aria-selected="true" data-source-tab="original">
+                <span data-i18n="projects.tab.original">Original Projects</span>
+                <span class="badge badge-live" id="tab-count-original">7</span>
+              </button>
+              <button type="button" class="source-tab" role="tab" aria-selected="false" data-source-tab="forks">
+                <span data-i18n="projects.tab.forks">Forks &amp; Learning</span>
+                <span class="badge" id="tab-count-forks">5</span>
+              </button>
             </div>
-            <div class="flex items-center gap-1 md:gap-2">
-                <button id="theme-toggle" class="text-slate-400 hover:text-[#8CC84B] focus:outline-none p-2 transition-colors rounded-full glass-card w-10 h-10 flex items-center justify-center mr-1">
-                    <span id="theme-icon" class="material-symbols-outlined">light_mode</span>
-                </button>
-                <a href="resume.html" target="_blank" class="bg-primary-container text-[#0D1117] px-4 md:px-6 py-2 rounded font-h3 text-body-md font-semibold hover:shadow-[0_0_20px_rgba(67,176,42,0.3)] transition-all inline-block scale-95 active:scale-90">Download CV</a>
-                <button id="mobile-menu-btn" class="md:hidden text-slate-400 hover:text-[#8CC84B] focus:outline-none p-1 md:p-2">
-                    <span class="material-symbols-outlined text-3xl">menu</span>
-                </button>
+
+            <div class="search-box">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+              <input
+                type="search"
+                id="projects-search"
+                class="search-input"
+                data-i18n-placeholder="projects.search.placeholder"
+                placeholder="Search by title, Laravel, Python, Redis, AI..."
+                aria-label="Search projects"
+              />
             </div>
+          </div>
+
+          <div class="filter-chips" id="projects-filter-chips" role="group" aria-label="Category filter">
+            <button type="button" class="filter-chip is-active" data-category-filter="all" data-i18n="projects.filter.all">All</button>
+            <button type="button" class="filter-chip" data-category-filter="fullstack" data-i18n="projects.filter.fullstack">Full-Stack</button>
+            <button type="button" class="filter-chip" data-category-filter="ai" data-i18n="projects.filter.ai">AI &amp; Automation</button>
+            <button type="button" class="filter-chip" data-category-filter="systems" data-i18n="projects.filter.systems">Distributed Systems</button>
+            <button type="button" class="filter-chip" data-category-filter="opensource" data-i18n="projects.filter.opensource">Open Source</button>
+          </div>
+
+          <div id="forks-note-bar" class="card card-pad" style="display:none;border-color:var(--status-info-border);background:var(--status-info-bg);">
+            <p style="font-size:0.9rem;color:var(--text-primary);" data-i18n="projects.forks.note">
+              Public forked repositories bookmarked for continuous learning in Machine Learning, systems internals, Python automation, and security.
+            </p>
+          </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-xl border-b border-[#8CC84B]/10 absolute w-full left-0 shadow-lg top-20">
-            <div class="flex flex-col px-6 py-4 gap-4">
-                <a class="text-slate-400 hover:text-slate-100 transition-colors" href="index.html">Home</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-colors" href="about.html">About</a>
-                <a class="text-slate-400 hover:text-slate-100 transition-colors" href="experience.html">Experience</a>
-                <a class="text-[#8CC84B] font-bold" href="projects.html">Projects</a>
-            </div>
-        </div>
-    </nav>
 
-    <main class="flex-grow z-10 w-full max-w-container-max mx-auto px-gutter py-xl">
+        <div class="grid grid-2 reveal delay-1" id="projects-catalog-grid"></div>
+      </div>
+    </section>
+  </main>
 
-        <div class="mb-12 fade-up-element">
-            <h1 class="font-h2 text-h2 text-on-surface mb-4">My Projects</h1>
-            <div class="w-16 h-1 bg-primary rounded-full"></div>
-        </div>
+  <footer class="site-footer" id="site-footer"></footer>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 fade-up-element delay-100">
-
-            <!-- Project: Portfolio -->
-            <article class="glass-card rounded-xl overflow-hidden group transition-all duration-300 hover:-translate-y-1 flex flex-col h-full fade-up-element">
-                <div class="aspect-video relative overflow-hidden bg-surface-container-high border-b border-outline-variant/30">
-                    <img alt="Portfolio Website" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0UJ6YJPk5YEniqxG4GyuiZ3bXgZGU3bc3OYv8_796ELpC_H-TFS47ZgV1mX4OkpHxrXLKe6gY1cCB8qYNGsEvMt1Qg6OsfMBkgq0e55GgLl_9udsXGfJ6V4K7kisIy1M2tXgi5zft7hD1ebjWw7firRVWaa4zmkGp6ZuEStDwVLz6sYiAswhmmgwQdWdILx2wchhxzGNPRxUae9Y7VlairFnd68ghTkn_NCuU5BLj4K2n6VixGdT5_iGeIQBHhzaoXJ8TJlmoUygJ"/>
-                    <div class="absolute top-4 right-4 bg-primary/20 border border-primary/50 backdrop-blur-sm px-3 py-1 rounded font-label-caps text-label-caps text-primary flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Live
-                    </div>
-                </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="font-h3 text-h3 text-on-surface mb-2">Portfolio</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-6 flex-grow">A personal portfolio website showcasing my projects, skills, and experience with a dark glassmorphic design.</p>
-                    <div class="flex flex-wrap gap-3 mb-6">
-                        <span class="font-code-sm text-code-sm text-secondary">HTML</span>
-                        <span class="font-code-sm text-code-sm text-secondary">Tailwind</span>
-                        <span class="font-code-sm text-code-sm text-secondary">JavaScript</span>
-                    </div>
-                    <div class="flex gap-4 border-t border-outline-variant/30 pt-4">
-                        <a class="flex items-center gap-2 font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="https://github.com/Diva-Baihaqi/diva-baihaqi.github.io" target="_blank">
-                            <span class="material-symbols-outlined text-xl">code</span> GitHub
-                        </a>
-                        <a class="flex items-center gap-2 font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="https://diva-baihaqi.github.io" target="_blank">
-                            <span class="material-symbols-outlined text-xl">open_in_new</span> Live Demo
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Project: SIPAD-CIAWIASIH -->
-            <article class="glass-card rounded-xl overflow-hidden group transition-all duration-300 hover:-translate-y-1 flex flex-col h-full fade-up-element delay-100">
-                <div class="aspect-video relative overflow-hidden bg-surface-container-high border-b border-outline-variant/30">
-                    <img alt="SIPAD Dashboard" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300" src="image/project/sipad.png"/>
-                    <div class="absolute top-4 right-4 bg-surface-container-highest border border-outline/50 backdrop-blur-sm px-3 py-1 rounded font-label-caps text-label-caps text-on-surface flex items-center gap-1">
-                        <span class="material-symbols-outlined text-sm">check_circle</span> Completed
-                    </div>
-                </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="font-h3 text-h3 text-on-surface mb-2">SIPAD-CIAWIASIH</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-6 flex-grow">Sistem Informasi Pelayanan Administrasi Desa (SIPAD) terintegrasi AI Chatbot untuk membantu masyarakat mendapatkan informasi layanan administrasi Desa Ciawiasih, Kabupaten Cirebon.</p>
-                    <div class="flex flex-wrap gap-3 mb-6">
-                        <span class="font-code-sm text-code-sm text-secondary">Python</span>
-                        <span class="font-code-sm text-code-sm text-secondary">Flask</span>
-                        <span class="font-code-sm text-code-sm text-secondary">MySQL</span>
-                    </div>
-                    <div class="flex gap-4 border-t border-outline-variant/30 pt-4">
-                        <a class="flex items-center gap-2 font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="https://github.com/Diva-Baihaqi/SIPAD-CIAWIASIH" target="_blank">
-                            <span class="material-symbols-outlined text-xl">code</span> GitHub
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Project: Cirebon UMKM Marketplace -->
-            <article class="glass-card rounded-xl overflow-hidden group transition-all duration-300 hover:-translate-y-1 flex flex-col h-full fade-up-element delay-100">
-                <div class="aspect-video relative overflow-hidden bg-surface-container-high border-b border-outline-variant/30">
-                    <img alt="Marketplace Dashboard" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDruI4HqxqB4gn4CPjnHrfXGJM3wAnb3jcDW0-snUw6MOb8G7sgcxWgoCwmPH_EIvQuksolNUgOo8lRWD4MtkvBNAyQon5qlt9OrD1j3kRVIwrw8X4E2yO16-P9PLgGvt0Mh08aLIltq6ApcHocHlYnxocVKQkAvmzfILfH-3K1Ip9pAuOylUKxzDhIIzheZQp2PhI30fNwKnBVOoQPDZ8Ol7uikHFLtTHCU00VT-iLhoFnSQKizEoDfbDmPYEckPI9HYfy1gYHOica"/>
-                    <div class="absolute top-4 right-4 bg-tertiary-container/20 border border-tertiary/50 backdrop-blur-sm px-3 py-1 rounded font-label-caps text-label-caps text-tertiary flex items-center gap-1">
-                        <span class="material-symbols-outlined text-sm">sync</span> In Progress
-                    </div>
-                </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="font-h3 text-h3 text-on-surface mb-2">Cirebon UMKM Marketplace</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-6 flex-grow">A specialized e-commerce platform designed to support local micro, small, and medium enterprises in Cirebon.</p>
-                    <div class="flex flex-wrap gap-3 mb-6">
-                        <span class="font-code-sm text-code-sm text-secondary">Laravel</span>
-                        <span class="font-code-sm text-code-sm text-secondary">MySQL</span>
-                        <span class="font-code-sm text-code-sm text-secondary">Midtrans</span>
-                    </div>
-                    <div class="flex gap-4 border-t border-outline-variant/30 pt-4">
-                        <a class="flex items-center gap-2 font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-xl">code</span> GitHub</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Project: IPC Message Queue -->
-            <article class="glass-card rounded-xl overflow-hidden group transition-all duration-300 hover:-translate-y-1 flex flex-col h-full fade-up-element">
-                <div class="aspect-video relative overflow-hidden bg-surface-container-high border-b border-outline-variant/30">
-                    <img alt="IPC Diagram" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4S8AVYt2H8HGkTmQgNw3cDwHHqWTcPIXEV4hhSHLZZGoTul0Hidv_IdUWd8Z1OVZ4nAlENf8WMvMcBQgd5PDSh9xEfqTPIohAzeeqSh06koXSMC23_rQDaAlYK-S4dMG4RTwFTlwOBijuT5UG_YS9mPIvCrVi3DYDioR7EKBFesrDpBYLBTQUW9GIO_kOjDIjtazNJIr572KeBNfATiusHzk07HM4l7sYxbQE3bfIf2lg3gmO46OUGXoQ1lpcFFqrQYq5MwkUOvRK"/>
-                    <div class="absolute top-4 right-4 bg-surface-container-highest border border-outline/50 backdrop-blur-sm px-3 py-1 rounded font-label-caps text-label-caps text-on-surface flex items-center gap-1">
-                        <span class="material-symbols-outlined text-sm">check_circle</span> Completed
-                    </div>
-                </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="font-h3 text-h3 text-on-surface mb-2">IPC Message Queue</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-6 flex-grow">A high-performance inter-process communication message queue built from scratch for low-latency systems.</p>
-                    <div class="flex flex-wrap gap-3 mb-6">
-                        <span class="font-code-sm text-code-sm text-secondary">C++</span>
-                        <span class="font-code-sm text-code-sm text-secondary">POSIX</span>
-                        <span class="font-code-sm text-code-sm text-secondary">Linux</span>
-                    </div>
-                    <div class="flex gap-4 border-t border-outline-variant/30 pt-4">
-                        <a class="flex items-center gap-2 font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-xl">code</span> GitHub</a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Project: ChatBot AI -->
-            <article class="glass-card rounded-xl overflow-hidden group transition-all duration-300 hover:-translate-y-1 flex flex-col h-full fade-up-element delay-100">
-                <div class="aspect-video relative overflow-hidden bg-surface-container-high border-b border-outline-variant/30">
-                    <img alt="AI Chatbot" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0N4UBaYpwjctvtByjGzr4Fr6XLAYpiVJe-XrI98y702dIW91T3ZcjKrMqeQf9AeDW0iaX8AgliPn9gqJ_KqSWYXV9UsSZWw5sCzF0GxerNm6biwQRyLShRkn8dcOA9uHEE6ZUP3CLkNXuUTDvQeUPI_2I7iKDCnG6lDoqXrQY4Uf_bGEVqJUdIQVUiQuVqfpvdUZ7g1EmbwKqbOeA8nhKbHHjL79490w9p1A091ykmP7cPajfBL25Dlu3GPUHBxZN3P43_TPReG15"/>
-                    <div class="absolute top-4 right-4 bg-tertiary-container/20 border border-tertiary/50 backdrop-blur-sm px-3 py-1 rounded font-label-caps text-label-caps text-tertiary flex items-center gap-1">
-                        <span class="material-symbols-outlined text-sm">sync</span> In Progress
-                    </div>
-                </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <h3 class="font-h3 text-h3 text-on-surface mb-2">ChatBot AI (Gemini)</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-6 flex-grow">An intelligent conversational interface powered by Google's Gemini LLM, featuring context-aware responses.</p>
-                    <div class="flex flex-wrap gap-3 mb-6">
-                        <span class="font-code-sm text-code-sm text-secondary">Next.js</span>
-                        <span class="font-code-sm text-code-sm text-secondary">Gemini API</span>
-                        <span class="font-code-sm text-code-sm text-secondary">Tailwind</span>
-                    </div>
-                    <div class="flex gap-4 border-t border-outline-variant/30 pt-4">
-                        <a class="flex items-center gap-2 font-body-md text-body-md text-on-surface hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-xl">code</span> GitHub</a>
-                    </div>
-                </div>
-            </article>
-
-        </div>
-    </main>
-
-    <footer class="bg-[#0D1117] font-['Space_Grotesk'] text-sm w-full border-t border-[#5FA04E]/10 pt-12 pb-8 mt-20 relative z-10">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-            <span class="text-lg font-bold text-[#5FA04E]">DBLabs.</span>
-            <div class="flex gap-6">
-                <a class="text-slate-500 hover:text-[#8CC84B] transition-colors" href="index.html">Home</a>
-                <a class="text-slate-500 hover:text-[#8CC84B] transition-colors" href="about.html">About</a>
-                <a class="text-slate-500 hover:text-[#8CC84B] transition-colors" href="experience.html">Experience</a>
-                <a class="text-slate-500 hover:text-[#8CC84B] transition-colors" href="projects.html">Projects</a>
-            </div>
-            <div class="flex items-center gap-4">
-                <span class="text-slate-500">© 2026 DBLabs. Built with ❤️</span>
-                <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="text-slate-500 hover:text-[#5FA04E] transition-colors p-2 glass-card rounded-full flex items-center justify-center cursor-pointer">
-                    <span class="material-symbols-outlined">arrow_upward</span>
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <script src="assets/main.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/github-live.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
