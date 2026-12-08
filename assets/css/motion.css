@@ -1,0 +1,488 @@
+/* ==========================================================================
+   DBLabs. Rich Tech-Showcase Motion System (Linear / Vercel / Stripe Vibe)
+   100% GPU-Accelerated (transform, opacity, CSS custom properties)
+   ========================================================================== */
+
+/* 1. Ambient Aurora Orbs & Interactive Constellation Canvas */
+.ambient-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.24;
+  will-change: transform;
+}
+
+.aurora-orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(67, 176, 42, 0.55) 0%, transparent 70%);
+  animation: orbFloatA 18s ease-in-out infinite alternate;
+}
+
+.aurora-orb-2 {
+  width: 460px;
+  height: 460px;
+  bottom: -120px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(109, 214, 114, 0.45) 0%, transparent 72%);
+  animation: orbFloatB 22s ease-in-out infinite alternate;
+}
+
+.aurora-orb-3 {
+  width: 340px;
+  height: 340px;
+  top: 42%;
+  left: 56%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 72%);
+  animation: orbFloatC 25s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .aurora-orb {
+  opacity: 0.14;
+  filter: blur(110px);
+}
+
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+[data-theme="light"] #ambient-canvas {
+  opacity: 0.55;
+}
+
+@keyframes orbFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(70px, 55px, 0) scale(1.14); }
+}
+
+@keyframes orbFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1.06); }
+  100% { transform: translate3d(-65px, -48px, 0) scale(0.94); }
+}
+
+@keyframes orbFloatC {
+  0% { transform: translate3d(0, 0, 0) scale(0.95); }
+  100% { transform: translate3d(-50px, 45px, 0) scale(1.12); }
+}
+
+/* 2. Top Viewport Scroll Reading Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 120;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--accent-solid) 0%, var(--accent) 60%, var(--accent-bright) 100%);
+  box-shadow: 0 0 12px var(--accent-glow);
+  will-change: transform;
+}
+
+/* 3. Navbar Scroll Elevation, Brand Pop & Theme Spin */
+.site-nav {
+  transition: background-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out), border-color 280ms var(--ease-out);
+}
+
+.site-nav.is-scrolled {
+  box-shadow: var(--shadow-md);
+  border-bottom-color: var(--border-default);
+}
+
+.brand-mark {
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out), border-color 320ms var(--ease-out);
+}
+
+.brand-link:hover .brand-mark {
+  transform: rotate(-6deg) scale(1.08);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+.theme-spin {
+  animation: iconSpin 420ms var(--ease-out);
+}
+
+@keyframes iconSpin {
+  0% { transform: rotate(-160deg) scale(0.7); opacity: 0.4; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+/* 4. Hero Cascade, Animated Gradient Shimmer & Page Hero Bar Sweep */
+.gradient-text {
+  background: linear-gradient(110deg, var(--accent) 0%, var(--accent-bright) 38%, #d9ffd4 52%, var(--accent) 72%, var(--accent-solid) 100%);
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShimmer 7s ease-in-out infinite;
+}
+
+[data-theme="light"] .gradient-text {
+  background: linear-gradient(110deg, #156326 0%, #24913b 40%, #3ab554 55%, #156326 85%);
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes gradientShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroRise 680ms var(--ease-out) forwards;
+}
+
+.hero-stagger > *:nth-child(1) { animation-delay: 40ms; }
+.hero-stagger > *:nth-child(2) { animation-delay: 120ms; }
+.hero-stagger > *:nth-child(3) { animation-delay: 200ms; }
+.hero-stagger > *:nth-child(4) { animation-delay: 280ms; }
+.hero-stagger > *:nth-child(5) { animation-delay: 360ms; }
+
+@keyframes heroRise {
+  0% { opacity: 0; transform: translateY(18px); filter: blur(3px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.page-hero-bar {
+  transform-origin: left center;
+  animation: barSweep 750ms var(--ease-out) both;
+}
+
+@keyframes barSweep {
+  0% { transform: scaleX(0); opacity: 0.2; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+/* 5. Portrait Living Conic Emerald Halo */
+.portrait-ring {
+  position: relative;
+  padding: 3px;
+  border-radius: calc(var(--radius-md) + 3px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.portrait-ring::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, transparent 0deg, var(--accent) 85deg, var(--accent-bright) 140deg, transparent 220deg, rgba(109, 214, 114, 0.35) 310deg, transparent 360deg);
+  animation: ringRotate 8s linear infinite;
+}
+
+.portrait-ring .portrait-frame {
+  border: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.portrait-ring .portrait-frame img {
+  transition: transform 520ms var(--ease-out);
+}
+
+.portrait-card:hover .portrait-frame img {
+  transform: scale(1.06);
+}
+
+@keyframes ringRotate {
+  to { transform: rotate(360deg); }
+}
+
+/* 6. Terminal Line-by-Line Boot Sequence */
+.terminal-boot .terminal-line {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+
+.terminal-boot.is-booted .terminal-line.is-shown {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  vertical-align: -2px;
+  margin-left: 4px;
+  background: #6dd672;
+  animation: blinkCursor 1s step-end infinite;
+}
+
+/* 7. Cursor Spotlight Glow & 3D Perspective Tilt (Linear / Vercel Card Physics) */
+.card-interactive {
+  --mx: 50%;
+  --my: 50%;
+  overflow: hidden;
+}
+
+.card-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(109, 214, 114, 0.14), transparent 64%);
+  transition: opacity 280ms var(--ease-out);
+}
+
+[data-theme="light"] .card-interactive::before {
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(31, 122, 50, 0.09), transparent 65%);
+}
+
+.card-interactive > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover::before {
+    opacity: 1;
+  }
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 260ms var(--ease-out), border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.tilt-card.is-tilting {
+  transition: transform 80ms linear, border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* 8. Magnetic Buttons & Diagonal Light Sheen */
+.btn {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -75%;
+  width: 55%;
+  height: 120%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 620ms var(--ease-out);
+}
+
+.btn-primary:hover::after {
+  left: 135%;
+}
+
+/* Tactile Icon Micro-Pop Inside Cards */
+.capability-icon,
+.channel-icon {
+  transition: transform 300ms var(--ease-out), background-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+
+.card-interactive:hover .capability-icon,
+.card-interactive:hover .channel-icon {
+  transform: translateY(-2px) scale(1.08);
+  background: var(--accent-soft-strong);
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+
+.tag {
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.tag:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+/* 9. Staggered Scroll Choreography */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  filter: blur(3px);
+  transition:
+    opacity 540ms var(--ease-out),
+    transform 580ms var(--ease-out),
+    filter 540ms var(--ease-out);
+  transition-delay: calc(var(--stagger-idx, 0) * 65ms);
+}
+
+.stagger-item.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* 10. Scroll-Drawn Experience Timeline Rail & Pulsing Dots */
+.timeline {
+  --timeline-fill: 0;
+}
+
+.timeline-progress {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 70%, var(--accent-solid) 100%);
+  transform-origin: top center;
+  transform: scaleY(var(--timeline-fill, 0));
+  box-shadow: 0 0 12px var(--accent-glow);
+  pointer-events: none;
+}
+
+.timeline-dot {
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+}
+
+.timeline-item.is-visible .timeline-dot {
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 14px var(--accent-glow);
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.22);
+}
+
+/* 11. Spring Overlays: Modal, Lightbox, Command Palette & Gallery Crossfade */
+.modal-backdrop.is-open {
+  animation: fadeBackdrop 220ms var(--ease-out);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  animation: springPanelIn 320ms var(--ease-out);
+}
+
+.lightbox.is-open {
+  animation: fadeBackdrop 200ms var(--ease-out);
+}
+
+.lightbox.is-open img {
+  animation: springPanelIn 300ms var(--ease-out);
+}
+
+.cmdk-backdrop.is-open {
+  animation: fadeBackdrop 180ms var(--ease-out);
+}
+
+.cmdk-backdrop.is-open .cmdk-panel {
+  animation: cmdkDropIn 240ms var(--ease-out);
+}
+
+.modal-img-swap {
+  animation: imgCrossfade 280ms var(--ease-out);
+}
+
+@keyframes fadeBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes springPanelIn {
+  0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cmdkDropIn {
+  0% { opacity: 0; transform: translateY(-12px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes imgCrossfade {
+  0% { opacity: 0.35; transform: scale(1.015); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 12. Invalid Form Shake & Copy Micro-Confirmation */
+.shake-error {
+  animation: fieldShake 280ms ease-in-out;
+  border-color: #f87171;
+}
+
+@keyframes fieldShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+}
+
+/* Collapsible Earlier Education Smooth Chevron */
+.earlier-edu-details summary .material-symbols-outlined {
+  transition: transform 260ms var(--ease-out);
+}
+
+.earlier-edu-details[open] summary .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+
+/* 13. Strict Reduced-Motion & Print Safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-aurora,
+  #ambient-canvas,
+  .scroll-progress {
+    display: none;
+  }
+  .aurora-orb,
+  .gradient-text,
+  .hero-stagger > *,
+  .page-hero-bar,
+  .portrait-ring::before,
+  .terminal-cursor,
+  .theme-spin,
+  .shake-error {
+    animation: none;
+  }
+  .hero-stagger > *,
+  .stagger-item,
+  .terminal-boot .terminal-line {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .card-interactive::before,
+  .btn-primary::after {
+    display: none;
+  }
+}
+
+@media print {
+  .ambient-aurora,
+  #ambient-canvas,
+  .scroll-progress {
+    display: none;
+  }
+}
