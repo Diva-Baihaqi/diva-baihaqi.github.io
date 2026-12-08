@@ -58,7 +58,10 @@
     };
     Object.keys(map).forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.textContent = String(map[id]);
+      if (el) {
+        el.textContent = String(map[id]);
+        el.setAttribute('data-countup-target', String(map[id]));
+      }
     });
 
     document.querySelectorAll('[data-repo-stars]').forEach(function (el) {

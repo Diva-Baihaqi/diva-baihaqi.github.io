@@ -80,10 +80,28 @@ test('every data-i18n attribute across all 7 HTML files exists in both EN and ID
 test('all JS files pass Node syntax check (--check) with zero syntax errors', () => {
   const jsDir = path.join(ROOT, 'assets/js');
   const files = fs.readdirSync(jsDir).filter((f) => f.endsWith('.js'));
-  assert.equal(files.length, 7);
+  assert.equal(files.length, 8);
   for (const f of files) {
     execFileSync(process.execPath, ['--check', path.join(jsDir, f)], { stdio: 'pipe' });
   }
+});
+
+test('interactive pages wire motion.css and motion.js while resume.html stays calm and print-safe', () => {
+  const interactivePages = ['index.html', 'about.html', 'experience.html', 'projects.html', 'contact.html', '404.html'];
+  for (const file of interactivePages) {
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.match(html, /href="assets\/css\/motion\.css"/, `${file}: missing motion.css`);
+    assert.match(html, /src="assets\/js\/motion\.js"/, `${file}: missing motion.js`);
+  }
+  const resumeHtml = fs.readFileSync(path.join(ROOT, 'resume.html'), 'utf8');
+  assert.doesNotMatch(resumeHtml, /src="assets\/js\/motion\.js"/, 'resume.html should not mount heavy ambient motion');
+
+  const homeHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(homeHtml, /hero-stagger/);
+  assert.match(homeHtml, /portrait-ring/);
+  assert.match(homeHtml, /terminal-boot/);
+  assert.match(homeHtml, /tilt-card/);
+  assert.match(homeHtml, /data-countup/);
 });
 
 test('every HTML page contains all mount IDs expected by page scripts', () => {

@@ -5,7 +5,8 @@ Personal engineering portfolio and ATS-friendly resume of **Diva Baihaqi** — F
 **Live Site:** [https://diva-baihaqi.github.io](https://diva-baihaqi.github.io)
 
 ## Highlights
-- **Zero-Build Modular Static Architecture**: Pure HTML5, native CSS Custom Properties (`tokens.css`, `base.css`, `components.css`, `pages.css`), and modular vanilla JavaScript (`data.js`, `i18n.js`, `layout.js`, `projects.js`, `github-live.js`, `main.js`).
+- **Zero-Build Modular Static Architecture**: Pure HTML5, native CSS Custom Properties (`tokens.css`, `base.css`, `components.css`, `pages.css`, `motion.css`), and modular vanilla JavaScript (`data.js`, `i18n.js`, `layout.js`, `projects.js`, `github-live.js`, `motion.js`, `main.js`).
+- **Rich Tech-Showcase Motion (60fps GPU-Accelerated)**: Interactive emerald constellation `<canvas>`, ambient aurora orbs, scroll progress rail, cursor spotlight glow, subtle 3D card tilt, magnetic buttons with light sheen, animated metric count-ups, terminal boot sequence, scroll-drawn timelines, and strict `prefers-reduced-motion` support.
 - **Dark & Light Mode (WCAG AA)**: Instant theme toggling with zero FOUC (`theme-init.js`) and zero `!important` hacks.
 - **Bilingual EN / ID**: Full instant English & Indonesian language switching persisted in `localStorage`.
 - **Complete GitHub Showcase**: All **7 original GitHub projects** (`SIPABIS-Demo`, `SIPAD-CIAWIASIH`, `Warung-Digital`, `concertx-race-condition-solver`, `SuratKu`, `Awesome-Codex`, `diva-baihaqi.github.io`) with compressed local WebP screenshots, architectural Case Study Modal, and fullscreen Lightbox — plus **5 curated learning forks** neatly separated.

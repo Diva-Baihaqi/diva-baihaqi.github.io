@@ -105,7 +105,7 @@
       : '';
 
     return (
-      '<article class="card card-interactive project-card">' +
+      '<article class="card card-interactive tilt-card project-card">' +
         '<div class="project-media" data-open-project="' + esc(p.slug) + '" role="button" tabindex="0" aria-label="' + esc(pickText(p.title, lang)) + '">' +
           '<img src="' + esc(cover.src) + '" alt="' + esc(pickText(cover.caption, lang)) + '" loading="lazy" />' +
           '<div class="project-media-badges">' +
@@ -288,7 +288,7 @@
       '<div class="modal-content">' +
         '<div>' +
           '<div class="modal-gallery-main" id="modal-zoom-trigger">' +
-            '<img src="' + esc(activeShot.src) + '" alt="' + esc(pickText(activeShot.caption, lang)) + '" />' +
+            '<img class="modal-img-swap" src="' + esc(activeShot.src) + '" alt="' + esc(pickText(activeShot.caption, lang)) + '" />' +
             '<span class="modal-zoom-pill"><span class="material-symbols-outlined" style="font-size:1rem;" aria-hidden="true">zoom_in</span>' + esc(t('modal.zoom')) + '</span>' +
           '</div>' +
           '<div class="mono text-muted" style="font-size:0.78rem;margin-top:0.5rem;">' + esc(pickText(activeShot.caption, lang)) + '</div>' +
@@ -377,6 +377,9 @@
       var featured = root.DBLabsData.PORTFOLIO_DATA.projects.filter(function (p) { return p.featured; });
       mount.innerHTML = featured.map(function (p) { return buildProjectCardHtml(p, lang); }).join('');
       bindCardTriggers(mount);
+      if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+        root.DBLabsMotion.refresh(mount);
+      }
       if (modalState.slug) renderModalContent();
     };
     render();
@@ -459,6 +462,9 @@
         }
       }
 
+      if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+        root.DBLabsMotion.refresh(grid);
+      }
       if (modalState.slug) renderModalContent();
     }
 

@@ -112,12 +112,15 @@
       metricsEl.innerHTML = data.metrics.map(function (m) {
         return (
           '<div class="card card-interactive metric-card">' +
-            '<span class="metric-value">' + esc(m.value) + '</span>' +
+            '<span class="metric-value" data-countup>' + esc(m.value) + '</span>' +
             '<span class="metric-label">' + esc(pick(m.label, lang)) + '</span>' +
             '<span class="metric-note">' + esc(pick(m.note, lang)) + '</span>' +
           '</div>'
         );
       }).join('');
+      if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+        root.DBLabsMotion.refresh(metricsEl);
+      }
     }
 
     var capEl = document.getElementById('home-capabilities');
@@ -133,6 +136,9 @@
           '</article>'
         );
       }).join('');
+      if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+        root.DBLabsMotion.refresh(capEl);
+      }
     }
   }
 
@@ -148,13 +154,16 @@
     if (principlesEl) {
       principlesEl.innerHTML = data.principles.map(function (p) {
         return (
-          '<article class="card card-pad">' +
+          '<article class="card card-interactive card-pad">' +
             '<div class="mono text-accent" style="font-size:0.78rem;font-weight:700;margin-bottom:0.4rem;">' + esc(p.code) + ' //</div>' +
             '<h3 style="margin-bottom:0.5rem;">' + esc(pick(p.title, lang)) + '</h3>' +
             '<p style="font-size:0.93rem;">' + esc(pick(p.text, lang)) + '</p>' +
           '</article>'
         );
       }).join('');
+      if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+        root.DBLabsMotion.refresh(principlesEl);
+      }
     }
 
     var stackEl = document.getElementById('about-stack-matrix');
@@ -170,7 +179,7 @@
           );
         }).join('');
         return (
-          '<article class="card stack-group">' +
+          '<article class="card card-interactive stack-group">' +
             '<div class="stack-group-head">' +
               '<div style="display:flex;align-items:center;gap:0.6rem;">' +
                 '<span class="material-symbols-outlined text-accent" aria-hidden="true">' + esc(group.icon) + '</span>' +
@@ -182,18 +191,24 @@
           '</article>'
         );
       }).join('');
+      if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+        root.DBLabsMotion.refresh(stackEl);
+      }
     }
 
     var interestsEl = document.getElementById('about-interests');
     if (interestsEl) {
       interestsEl.innerHTML = data.interests.map(function (item) {
         return (
-          '<div class="card card-pad" style="display:flex;align-items:center;gap:0.85rem;">' +
+          '<div class="card card-interactive card-pad" style="display:flex;align-items:center;gap:0.85rem;">' +
             '<div class="channel-icon"><span class="material-symbols-outlined" aria-hidden="true">' + esc(item.icon) + '</span></div>' +
             '<span style="font-weight:500;color:var(--text-primary);font-size:0.94rem;">' + esc(pick(item.label, lang)) + '</span>' +
           '</div>'
         );
       }).join('');
+      if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+        root.DBLabsMotion.refresh(interestsEl);
+      }
     }
   }
 
@@ -278,6 +293,10 @@
           '</div>'
         );
       }).join('');
+    }
+
+    if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+      root.DBLabsMotion.refresh(document);
     }
   }
 
@@ -385,6 +404,11 @@
       document.getElementById('err-name').textContent = errors.name ? t(errors.name) : '';
       document.getElementById('err-email').textContent = errors.email ? t(errors.email) : '';
       document.getElementById('err-message').textContent = errors.message ? t(errors.message) : '';
+      if (root.DBLabsMotion && typeof root.DBLabsMotion.shake === 'function') {
+        if (errors.name) root.DBLabsMotion.shake(document.getElementById('cf-name'));
+        if (errors.email) root.DBLabsMotion.shake(document.getElementById('cf-email'));
+        if (errors.message) root.DBLabsMotion.shake(document.getElementById('cf-message'));
+      }
     }
 
     form.addEventListener('submit', function (e) {
@@ -415,6 +439,11 @@
     document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         root.DBLabsLayout.copyToClipboard(email, root.DBLabsI18n.t('contact.copied'));
+        var icon = btn.querySelector('.material-symbols-outlined');
+        if (icon && icon.textContent.trim() === 'content_copy') {
+          icon.textContent = 'check';
+          setTimeout(function () { icon.textContent = 'content_copy'; }, 1600);
+        }
       });
     });
   }

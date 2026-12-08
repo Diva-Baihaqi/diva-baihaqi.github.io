@@ -298,7 +298,7 @@
     var rootEl = scope || document;
 
     // 1. Cursor Spotlight on all interactive cards
-    rootEl.querySelectorAll('.card-interactive').forEach(function (card) {
+    collectMatching(rootEl, '.card-interactive').forEach(function (card) {
       if (card.dataset.spotlightBound) return;
       card.dataset.spotlightBound = '1';
       card.addEventListener('pointermove', function (e) {
@@ -309,7 +309,7 @@
     });
 
     // 2. Subtle 3D Tilt on marked tilt cards
-    rootEl.querySelectorAll('.tilt-card').forEach(function (card) {
+    collectMatching(rootEl, '.tilt-card').forEach(function (card) {
       if (card.dataset.tiltBound) return;
       card.dataset.tiltBound = '1';
       card.addEventListener('pointerenter', function () {
@@ -330,7 +330,7 @@
     });
 
     // 3. Magnetic Pull on primary & secondary CTA buttons
-    rootEl.querySelectorAll('.btn-primary, .btn-secondary').forEach(function (btn) {
+    collectMatching(rootEl, '.btn-primary, .btn-secondary').forEach(function (btn) {
       if (btn.dataset.magneticBound || btn.closest('.resume-toolbar')) return;
       btn.dataset.magneticBound = '1';
       btn.addEventListener('pointermove', function (e) {
@@ -347,11 +347,24 @@
   }
 
   /* Staggered Reveals & Timeline Dots */
+  var STAGGER_SELECTOR = '.stagger-grid, #home-metrics, #featured-projects-grid, #home-capabilities, #projects-catalog-grid, #about-principles, #about-stack-matrix, #about-interests, #experience-work, #experience-edu, .contact-channels';
+
+  function collectMatching(rootEl, selector) {
+    var list = [];
+    if (rootEl && rootEl !== document && typeof rootEl.matches === 'function' && rootEl.matches(selector)) {
+      list.push(rootEl);
+    }
+    if (rootEl && typeof rootEl.querySelectorAll === 'function') {
+      rootEl.querySelectorAll(selector).forEach(function (el) { list.push(el); });
+    }
+    return list;
+  }
+
   function bindStaggerReveals(scope) {
     if (typeof document === 'undefined') return;
     var rootEl = scope || document;
 
-    rootEl.querySelectorAll('.timeline').forEach(function (tl) {
+    collectMatching(rootEl, '.timeline').forEach(function (tl) {
       if (!tl.querySelector('.timeline-progress')) {
         var bar = document.createElement('div');
         bar.className = 'timeline-progress';
@@ -360,7 +373,7 @@
       }
     });
 
-    var containers = rootEl.querySelectorAll('.stagger-grid, #home-metrics, #featured-projects-grid, #home-capabilities, #projects-catalog-grid, #about-principles, #about-stack-matrix, #about-interests, #experience-work, #experience-edu, .contact-channels');
+    var containers = collectMatching(rootEl, STAGGER_SELECTOR);
     var items = [];
     containers.forEach(function (grid) {
       var children = Array.prototype.slice.call(grid.children).filter(function (c) {
@@ -386,7 +399,7 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: 0.02, rootMargin: '0px 0px -10px 0px' });
 
     items.forEach(function (el) {
       if (!el.classList.contains('is-visible')) obs.observe(el);

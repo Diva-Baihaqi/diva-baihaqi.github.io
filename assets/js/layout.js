@@ -124,6 +124,11 @@
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('dblabs_theme', next); } catch (e) { /* ignore */ }
     syncThemeIcons();
+    if (root.DBLabsMotion && typeof root.DBLabsMotion.spinIcon === 'function') {
+      document.querySelectorAll('[data-theme-icon]').forEach(function (el) {
+        root.DBLabsMotion.spinIcon(el);
+      });
+    }
     return next;
   }
 
@@ -238,6 +243,9 @@
         if (drawer) drawer.classList.remove('is-open');
         openCommandPalette();
       });
+    }
+    if (root.DBLabsMotion && typeof root.DBLabsMotion.refresh === 'function') {
+      root.DBLabsMotion.refresh(mount);
     }
   }
 

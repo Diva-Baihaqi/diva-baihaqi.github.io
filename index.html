@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/pages.css" />
+  <link rel="stylesheet" href="assets/css/motion.css" />
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content" data-i18n="skip.content">Skip to main content</a>
@@ -33,7 +34,7 @@
     <!-- Hero Split -->
     <section class="hero-section">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy hero-stagger">
           <div>
             <span class="badge badge-live">
               <span class="status-dot" aria-hidden="true"></span>
@@ -68,9 +69,11 @@
         </div>
 
         <div class="hero-visual reveal delay-1">
-          <div class="card portrait-card">
-            <div class="portrait-frame">
-              <img src="assets/images/profile.webp" alt="Portrait illustration of Diva Baihaqi" width="132" height="132" />
+          <div class="card card-interactive tilt-card portrait-card">
+            <div class="portrait-ring">
+              <div class="portrait-frame">
+                <img src="assets/images/profile.webp" alt="Portrait illustration of Diva Baihaqi" width="132" height="132" />
+              </div>
             </div>
             <div class="portrait-meta">
               <h3>Diva Baihaqi <span class="mono text-accent" style="font-size:0.82rem;">@divdev_</span></h3>
@@ -85,7 +88,7 @@
             </div>
           </div>
 
-          <div class="terminal-card" aria-label="Developer profile summary">
+          <div class="terminal-card tilt-card terminal-boot" aria-label="Developer profile summary">
             <div class="terminal-bar">
               <div class="terminal-dots" aria-hidden="true">
                 <span class="dot-r"></span>
@@ -96,13 +99,13 @@
               <span>bash</span>
             </div>
             <div class="terminal-body">
-              <div><span class="t-prompt">$</span> cat stack.json</div>
-              <div>{</div>
-              <div>&nbsp;&nbsp;<span class="t-key">"core"</span>: [<span class="t-str">"Laravel 11"</span>, <span class="t-str">"PHP 8.2"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"Node.js"</span>],</div>
-              <div>&nbsp;&nbsp;<span class="t-key">"data"</span>: [<span class="t-str">"MySQL 8"</span>, <span class="t-str">"Redis SET NX"</span>, <span class="t-str">"MongoDB"</span>],</div>
-              <div>&nbsp;&nbsp;<span class="t-key">"ai"</span>: <span class="t-str">"Google Gemini &amp; Multi-Provider LLM"</span>,</div>
-              <div>&nbsp;&nbsp;<span class="t-key">"education"</span>: <span class="t-val">"UMC Informatics · GPA 3.89"</span></div>
-              <div>}</div>
+              <div class="terminal-line"><span class="t-prompt">$</span> cat stack.json</div>
+              <div class="terminal-line">{</div>
+              <div class="terminal-line">&nbsp;&nbsp;<span class="t-key">"core"</span>: [<span class="t-str">"Laravel 11"</span>, <span class="t-str">"PHP 8.2"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"Node.js"</span>],</div>
+              <div class="terminal-line">&nbsp;&nbsp;<span class="t-key">"data"</span>: [<span class="t-str">"MySQL 8"</span>, <span class="t-str">"Redis SET NX"</span>, <span class="t-str">"MongoDB"</span>],</div>
+              <div class="terminal-line">&nbsp;&nbsp;<span class="t-key">"ai"</span>: <span class="t-str">"Google Gemini &amp; Multi-Provider LLM"</span>,</div>
+              <div class="terminal-line">&nbsp;&nbsp;<span class="t-key">"education"</span>: <span class="t-val">"UMC Informatics · GPA 3.89"</span></div>
+              <div class="terminal-line">}<span class="terminal-cursor" aria-hidden="true"></span></div>
             </div>
           </div>
         </div>
@@ -155,7 +158,7 @@
     <!-- Open-Source Footprint -->
     <section class="section-tight">
       <div class="container">
-        <div class="card github-banner reveal">
+        <div class="card card-interactive github-banner reveal">
           <div>
             <div class="section-kicker" data-i18n="home.gh.kicker">~/github/Diva-Baihaqi</div>
             <h2 data-i18n="home.gh.title">Open-Source Footprint</h2>
@@ -175,15 +178,15 @@
           </div>
           <div class="github-mini-stats">
             <div class="gh-stat-box">
-              <div class="gh-stat-num" id="gh-public-repos">13</div>
+              <div class="gh-stat-num" id="gh-public-repos" data-countup>13</div>
               <div class="gh-stat-lbl" data-i18n="home.gh.repos">Public Repos</div>
             </div>
             <div class="gh-stat-box">
-              <div class="gh-stat-num" id="gh-total-stars">5</div>
+              <div class="gh-stat-num" id="gh-total-stars" data-countup>5</div>
               <div class="gh-stat-lbl" data-i18n="home.gh.stars">Total Stars</div>
             </div>
             <div class="gh-stat-box">
-              <div class="gh-stat-num" id="gh-followers">8</div>
+              <div class="gh-stat-num" id="gh-followers" data-countup>8</div>
               <div class="gh-stat-lbl" data-i18n="home.gh.followers">Followers</div>
             </div>
           </div>
@@ -194,7 +197,7 @@
     <!-- Final CTA Banner -->
     <section class="section-tight">
       <div class="container">
-        <div class="card cta-panel reveal">
+        <div class="card card-interactive cta-panel reveal">
           <div>
             <div class="section-kicker" data-i18n="home.cta.kicker">~/collaborate</div>
             <h2 data-i18n="home.cta.title">Have a system to build or a role to fill?</h2>
@@ -224,6 +227,7 @@
   <script src="assets/js/layout.js"></script>
   <script src="assets/js/github-live.js"></script>
   <script src="assets/js/projects.js"></script>
+  <script src="assets/js/motion.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
